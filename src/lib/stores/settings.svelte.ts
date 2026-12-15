@@ -5,15 +5,19 @@ import { toast } from 'svelte-sonner';
 import { themeRegistry } from '$lib/kernel/registries/contribution-registry';
 
 export type CanvasBackground = 'dots' | 'lines' | 'cross' | 'none';
-export type UiFont = 'space-grotesk' | 'system' | 'serif' | 'mono' | 'custom';
+export type UiFont = 'inter' | 'space-grotesk' | 'system' | 'serif' | 'mono' | 'custom';
+export type ColorMode = 'system' | 'light' | 'dark';
 export type MonoFont = 'pt-mono' | 'space-mono' | 'system' | 'custom';
 export type IconColor = 'default' | 'accent' | 'custom';
 export type IconWeight = 'thin' | 'regular' | 'bold';
 export type Density = 'compact' | 'default' | 'comfortable';
 
 export interface AppearanceSettings {
+  /** Light or dark; 'system' follows the OS. Colour themes other than the default are dark only. */
+  mode: ColorMode;
   /** Theme id from the theme registry (built in or from a plugin). */
   theme: string;
+  /** `#rrggbb`, or 'signal' for the brand colour that adapts to light and dark. */
   accent: string;
   /** Whole-window zoom, like browser zoom. */
   uiScale: number;
@@ -34,6 +38,8 @@ export interface AppearanceSettings {
   reduceMotion: boolean;
   /** User CSS, injected last (like Obsidian snippets). */
   customCss: string;
+  /** Version of the default look the values were saved with; see migrateAppearance. */
+  lookVersion: number;
 }
 
 export interface McpSettings {
@@ -98,22 +104,24 @@ export interface AppSettings {
 export const DEFAULT_APP_SETTINGS: AppSettings = {
   general: { hoverPreviews: true, previewDelay: 380, confirmDelete: true },
   appearance: {
+    mode: 'dark',
     theme: 'core.default',
-    accent: '#5b8def',
+    accent: 'signal',
     uiScale: 1,
     textScale: 1,
-    uiFont: 'space-grotesk',
+    uiFont: 'inter',
     customUiFont: '',
     monoFont: 'pt-mono',
     customMonoFont: '',
     iconScale: 1,
     iconColor: 'default',
-    customIconColor: '#a6a6ad',
+    customIconColor: '#8a8580',
     iconWeight: 'regular',
     radius: 6,
     density: 'default',
     reduceMotion: false,
     customCss: '',
+    lookVersion: 2,
   },
   canvas: {
     background: 'dots', gridSize: 20, snapToGrid: false, showMinimap: true, showControls: true, doubleClickInsert: true,
@@ -125,9 +133,10 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   plugins: {},
 };
 
-export const ACCENT_PRESETS = ['#5b8def', '#8b7cf6', '#22c55e', '#14b8a6', '#f59e0b', '#f43f5e', '#e5e7eb'];
+export const ACCENT_PRESETS = ['signal', '#5b8def', '#8b7cf6', '#22c55e', '#14b8a6', '#f59e0b', '#f43f5e', '#e5e7eb'];
 
 const FONTS: Record<Exclude<UiFont, 'custom'>, string> = {
+  inter: "'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif",
   'space-grotesk': "'Space Grotesk Variable', 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif",
   system: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
   serif: "'Iowan Old Style', 'Palatino Linotype', Georgia, serif",
@@ -153,6 +162,16 @@ const MAX_CUSTOM_CSS = 100_000;
 const HEX = /^#[0-9a-f]{6}$/i;
 const FONT_NAME = /^[\p{L}\p{N} ._-]{1,64}$/u;
 
+/** Values that were the defaults of look version 1 (blue accent, Space Grotesk). Saved settings store
+ *  every value, so a changed default never reaches an existing user without this one-time step. */
+function migrateAppearance(saved: Partial<AppearanceSettings>): Partial<AppearanceSettings> {
+  if (Number(saved.lookVersion) >= 2) return saved;
+  const next: Partial<AppearanceSettings> = { ...saved, lookVersion: 2 };
+  if (String(saved.accent).toLowerCase() === '#5b8def') next.accent = 'signal';
+  if (saved.uiFont === 'space-grotesk') next.uiFont = 'inter';
+  return next;
+}
+
 function pick<T extends string>(value: unknown, allowed: readonly T[], fallback: T): T {
   return allowed.includes(value as T) ? (value as T) : fallback;
 }
@@ -167,11 +186,12 @@ export function sanitizeAppearance(patch: Partial<AppearanceSettings>, base: App
   const p = { ...base, ...patch };
   const L = APPEARANCE_LIMITS;
   return {
+    mode: pick(p.mode, ['system', 'light', 'dark'], base.mode),
     theme: typeof p.theme === 'string' && p.theme.length <= 128 ? p.theme : base.theme,
-    accent: HEX.test(String(p.accent)) ? String(p.accent) : base.accent,
+    accent: p.accent === 'signal' || HEX.test(String(p.accent)) ? String(p.accent) : base.accent,
     uiScale: clampTo(p.uiScale, L.uiScale, base.uiScale),
     textScale: clampTo(p.textScale, L.textScale, base.textScale),
-    uiFont: pick(p.uiFont, ['space-grotesk', 'system', 'serif', 'mono', 'custom'], base.uiFont),
+    uiFont: pick(p.uiFont, ['inter', 'space-grotesk', 'system', 'serif', 'mono', 'custom'], base.uiFont),
     customUiFont: p.customUiFont === '' || FONT_NAME.test(String(p.customUiFont)) ? String(p.customUiFont) : base.customUiFont,
     monoFont: pick(p.monoFont, ['pt-mono', 'space-mono', 'system', 'custom'], base.monoFont),
     customMonoFont: p.customMonoFont === '' || FONT_NAME.test(String(p.customMonoFont)) ? String(p.customMonoFont) : base.customMonoFont,
@@ -183,6 +203,7 @@ export function sanitizeAppearance(patch: Partial<AppearanceSettings>, base: App
     density: pick(p.density, ['compact', 'default', 'comfortable'], base.density),
     reduceMotion: typeof p.reduceMotion === 'boolean' ? p.reduceMotion : base.reduceMotion,
     customCss: typeof p.customCss === 'string' ? p.customCss.slice(0, MAX_CUSTOM_CSS) : base.customCss,
+    lookVersion: clampTo(p.lookVersion, { min: 1, max: 2 }, base.lookVersion),
   };
 }
 
@@ -208,6 +229,21 @@ function setStyle(id: string, css: string) {
 
 const FILE = 'settings.json';
 
+/** Mirrors the resolved mode so app.html can set `.dark` before the first paint. */
+export const COLOR_MODE_KEY = 'mf-color-mode';
+const darkQuery = typeof matchMedia === 'undefined' ? null : matchMedia('(prefers-color-scheme: dark)');
+
+/** Colour themes other than the default only define dark colours, so they force dark mode. */
+function applyColorMode(mode: ColorMode, themeId: string) {
+  const dark = themeId !== DEFAULT_APP_SETTINGS.appearance.theme || mode === 'dark' || (mode === 'system' && !!darkQuery?.matches);
+  document.documentElement.classList.toggle('dark', dark);
+  try {
+    localStorage.setItem(COLOR_MODE_KEY, dark ? 'dark' : 'light');
+  } catch {
+    // Storage can be off; the class above still applies.
+  }
+}
+
 /** A setting a plugin contributes to the Settings window. */
 export interface PluginSettingDef {
   key: string;
@@ -222,7 +258,7 @@ function merge(saved: Partial<AppSettings>): AppSettings {
   const d = DEFAULT_APP_SETTINGS;
   return {
     general: { ...d.general, ...saved.general },
-    appearance: sanitizeAppearance(saved.appearance ?? {}, d.appearance),
+    appearance: sanitizeAppearance(migrateAppearance(saved.appearance ?? {}), d.appearance),
     canvas: { ...d.canvas, ...saved.canvas },
     keybindings: { ...saved.keybindings },
     mcp: sanitizeMcp({ ...d.mcp, ...saved.mcp }),
@@ -250,6 +286,9 @@ class SettingsStore {
   constructor() {
     // Plugins register themes after settings load; re-apply so the saved theme takes effect (or falls back).
     themeRegistry.subscribe(() => this.apply());
+    darkQuery?.addEventListener('change', () => {
+      if (this.current.appearance.mode === 'system') this.apply();
+    });
   }
 
   async load() {
@@ -363,6 +402,7 @@ class SettingsStore {
 
     // Theme first, so the user's accent and other settings below take precedence.
     const theme = themeRegistry.get(a.theme) ?? themeRegistry.get(DEFAULT_APP_SETTINGS.appearance.theme);
+    applyColorMode(a.mode, theme?.id ?? DEFAULT_APP_SETTINGS.appearance.theme);
     for (const key of this.themeVars) root.style.removeProperty(key);
     this.themeVars = [];
     for (const [key, value] of Object.entries(theme?.variables ?? {})) {
@@ -373,12 +413,17 @@ class SettingsStore {
     root.dataset.theme = theme?.id ?? '';
     setStyle('mf-theme-css', theme?.css ?? '');
 
-    const rgb = hexToRgb(a.accent);
-    root.style.setProperty('--mf-accent', a.accent);
-    if (rgb) root.style.setProperty('--mf-accent-soft', `rgba(${rgb.join(', ')}, 0.16)`);
-    const uiFont = a.uiFont === 'custom' ? fontStack(a.customUiFont, FONTS['space-grotesk']) : FONTS[a.uiFont];
+    const rgb = a.accent === 'signal' ? null : hexToRgb(a.accent);
+    if (rgb) {
+      root.style.setProperty('--mf-accent', a.accent);
+      root.style.setProperty('--mf-accent-soft', `rgba(${rgb.join(', ')}, 0.16)`);
+    } else {
+      root.style.removeProperty('--mf-accent');
+      root.style.removeProperty('--mf-accent-soft');
+    }
+    const uiFont = a.uiFont === 'custom' ? fontStack(a.customUiFont, FONTS.inter) : FONTS[a.uiFont];
     const monoFont = a.monoFont === 'custom' ? fontStack(a.customMonoFont, MONO_FONTS['pt-mono']) : MONO_FONTS[a.monoFont];
-    root.style.setProperty('--mf-font-ui', uiFont ?? FONTS['space-grotesk']);
+    root.style.setProperty('--mf-font-ui', uiFont ?? FONTS.inter);
     root.style.setProperty('--mf-font-mono', monoFont ?? MONO_FONTS['pt-mono']);
     root.style.setProperty('--mf-text-scale', String(a.textScale));
     root.style.setProperty('--mf-icon-scale', String(a.iconScale));

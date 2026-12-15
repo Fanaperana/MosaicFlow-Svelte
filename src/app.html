@@ -5,6 +5,12 @@
     <link rel="icon" href="%sveltekit.assets%/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>MosaicFlow</title>
+    <script>
+      // The settings store keeps this in step; read it here so the first paint has the right theme.
+      try {
+        if (localStorage.getItem('mf-color-mode') === 'light') document.documentElement.classList.remove('dark');
+      } catch {}
+    </script>
 
     %sveltekit.head%
   </head>

@@ -210,6 +210,17 @@
 
         {:else if ui.settingsSection === 'appearance'}
           <h3>Colors</h3>
+          <div class="row" class:disabled={s.appearance.theme !== 'core.default'}>
+            <div class="text">
+              <span>Mode</span>
+              <small>{#if s.appearance.theme !== 'core.default'}The selected theme is dark only.{:else}Light, dark, or follow the system.{/if}</small>
+            </div>
+            <div class="seg">
+              {#each [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']] as [value, label] (value)}
+                <button class:active={s.appearance.mode === value} disabled={s.appearance.theme !== 'core.default'} onclick={() => setAppearance({ mode: value as AppearanceSettings['mode'] })}>{label}</button>
+              {/each}
+            </div>
+          </div>
           <div class="row">
             <div class="text">
               <span>Theme</span>
@@ -228,11 +239,11 @@
             <div class="text"><span>Accent color</span><small>Used for selection, focus rings and highlights.</small></div>
             <div class="swatches">
               {#each ACCENT_PRESETS as color (color)}
-                <button class="swatch" style="--c: {color}" class:active={s.appearance.accent.toLowerCase() === color} onclick={() => setAppearance({ accent: color })} aria-label="Accent {color}">
+                <button class="swatch" style="--c: {color === 'signal' ? 'var(--signal)' : color}" class:active={s.appearance.accent.toLowerCase() === color} onclick={() => setAppearance({ accent: color })} aria-label={color === 'signal' ? 'Default accent' : `Accent ${color}`}>
                   {#if s.appearance.accent.toLowerCase() === color}<Check size={12} />{/if}
                 </button>
               {/each}
-              {@render colorPicker(s.appearance.accent, (v) => setAppearance({ accent: v }), 'Custom accent color')}
+              {@render colorPicker(s.appearance.accent === 'signal' ? '#d4532a' : s.appearance.accent, (v) => setAppearance({ accent: v }), 'Custom accent color')}
             </div>
           </div>
 
@@ -267,6 +278,7 @@
             <div class="text"><span>Interface font</span><small>Font for menus, panels and node text.</small></div>
             <div class="stack">
               <select class="control" value={s.appearance.uiFont} onchange={(e) => setAppearance({ uiFont: (e.target as HTMLSelectElement).value as UiFont })} aria-label="Interface font">
+                <option value="inter">Inter</option>
                 <option value="space-grotesk">Space Grotesk</option>
                 <option value="system">System</option>
                 <option value="serif">Serif</option>
