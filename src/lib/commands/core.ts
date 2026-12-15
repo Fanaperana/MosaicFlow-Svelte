@@ -7,7 +7,7 @@ import { vaultStore } from '$lib/stores/vault.svelte';
 import { pageNav } from '$lib/stores/pages.svelte';
 import { packageDialogs } from '$lib/stores/packages.svelte';
 import { ui } from '$lib/stores/ui.svelte';
-import { registerCoreLayouts } from '$lib/services/contributions';
+import { registerCoreLayouts, registerCoreTemplates } from '$lib/services/contributions';
 import { selectInDirection } from '$lib/services/canvasNav';
 import { nodePresets } from '$lib/stores/node-presets.svelte';
 
@@ -108,4 +108,5 @@ export function registerCoreCommands() {
   for (const cmd of COMMANDS) commandRegistry.register({ ...cmd, pluginId: 'core' });
   nodePresets.registerCommands();
   registerCoreLayouts();
+  registerCoreTemplates();
 }

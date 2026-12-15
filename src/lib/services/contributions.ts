@@ -1,7 +1,7 @@
 // Applies template and layout contributions (from plugins or built in) to the open page.
 
 import { toast } from 'svelte-sonner';
-import { autoLayout, gridLayout, type Point } from '@mosaicflow/vault-core';
+import { autoLayout, financialOperationsMap, gridLayout, type Point } from '@mosaicflow/vault-core';
 import { workspace } from '$lib/stores/workspace.svelte';
 import { nodeRegistry } from '$lib/kernel/registries/node-registry';
 import {
@@ -108,6 +108,16 @@ export async function applyLayout(id: string): Promise<number> {
 }
 
 /** Layouts every user gets; plugins add more with api.registerLayouts(). */
+export function registerCoreTemplates() {
+  templateRegistry.register({
+    id: 'core.financial-operations-map',
+    name: 'Financial operations map',
+    description: 'A goal and eight finance systems, each with an objective and processes to fill in',
+    pluginId: 'core',
+    content: financialOperationsMap,
+  });
+}
+
 export function registerCoreLayouts() {
   const originOf = (input: LayoutInput) => ({ x: Math.min(...input.nodes.map((n) => n.x)), y: Math.min(...input.nodes.map((n) => n.y)) });
   layoutRegistry.register({
