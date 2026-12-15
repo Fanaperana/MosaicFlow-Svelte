@@ -23,11 +23,12 @@
   });
 </script>
 
-<Toaster 
-  richColors 
+<Toaster
+  richColors
   position="bottom-right"
+  theme={settings.isDark ? 'dark' : 'light'}
   toastOptions={{
-    style: 'background: #1a1a1a; border: 1px solid #333; color: #fff;',
+    style: 'background: var(--popover); border: 1px solid var(--border); color: var(--popover-foreground); box-shadow: var(--mf-shadow-float);',
   }}
 />
 <Tooltip.Provider delayDuration={300} skipDelayDuration={400}>

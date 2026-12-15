@@ -11,15 +11,15 @@
 			size?: ButtonSize;
 		};
 
-	const base = "inline-flex shrink-0 items-center justify-center gap-2 rounded text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0";
+	const base = "inline-flex shrink-0 items-center justify-center gap-2 rounded text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:ring-2 focus-visible:ring-ring/25 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0";
 
 	const variantStyles: Record<ButtonVariant, string> = {
-		default: "bg-[#3d2b1f] text-[#e8d5c4] hover:bg-[#4a3428] border border-[#5a3d2e]",
-		destructive: "bg-red-600 text-white hover:bg-red-500",
-		outline: "bg-transparent border border-[#2a2a3a] text-[#c9d1d9] hover:bg-white/5",
-		secondary: "bg-[#1a1a2e] text-[#c9d1d9] border border-[#2a2a3a] hover:bg-[#252540]",
-		ghost: "text-[#c9d1d9] hover:bg-white/5",
-		link: "text-blue-400 underline-offset-4 hover:underline",
+		default: "bg-primary text-primary-foreground hover:bg-primary/90",
+		destructive: "bg-destructive text-white hover:bg-destructive/90",
+		outline: "bg-card border border-input text-foreground shadow-xs hover:bg-hover",
+		secondary: "bg-muted text-foreground border border-border hover:bg-hover",
+		ghost: "text-foreground hover:bg-hover",
+		link: "text-blue underline-offset-4 hover:underline",
 	};
 
 	const sizeStyles: Record<ButtonSize, string> = {

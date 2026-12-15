@@ -255,7 +255,7 @@
 
   .notice {
     font-size: 11.5px;
-    color: #f5b041;
+    color: var(--amber);
   }
 
   .keys {

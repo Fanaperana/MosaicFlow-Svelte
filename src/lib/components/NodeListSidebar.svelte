@@ -553,7 +553,7 @@
     left: 2px;
     width: 10px;
     height: 10px;
-    background: #e6e6ea;
+    background: color-mix(in oklab, var(--foreground) 45%, var(--background));
     border-radius: 50%;
     transition: transform 0.15s ease;
   }

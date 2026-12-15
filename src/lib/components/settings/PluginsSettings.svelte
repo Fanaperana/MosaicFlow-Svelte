@@ -95,7 +95,7 @@
     padding: 8px 10px;
     border-radius: 8px;
     background: color-mix(in srgb, var(--amber) 10%, transparent);
-    color: #f5b041;
+    color: var(--amber);
   }
 
   .notice :global(svg) {
@@ -249,7 +249,7 @@
     padding: 0;
     border: none;
     border-radius: 999px;
-    background: var(--mf-active);
+    background: var(--input);
     cursor: pointer;
     transition: background 0.15s;
   }
@@ -262,7 +262,7 @@
     width: 13px;
     height: 13px;
     border-radius: 50%;
-    background: #cfcfd4;
+    background: color-mix(in oklab, var(--foreground) 45%, var(--background));
     transition: transform 0.15s;
   }
 

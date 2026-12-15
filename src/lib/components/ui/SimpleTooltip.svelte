@@ -58,11 +58,11 @@
 	
 	{#if showTooltip}
 		<div 
-			class="absolute z-9999 px-2 py-1 text-xs font-medium leading-snug text-[#fafafa] bg-[#1a1a24] border border-[#2a2a3a] rounded-md whitespace-nowrap pointer-events-none shadow-[0_4px_12px_rgba(0,0,0,0.4)] opacity-0 scale-95 transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] tooltip-{position}"
+			class="absolute z-9999 px-2 py-1 text-xs font-medium leading-snug text-primary-foreground bg-primary rounded-md whitespace-nowrap pointer-events-none shadow-md opacity-0 scale-95 transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] tooltip-{position}"
 			class:visible
 			role="tooltip"
 		>
-			<div class="absolute size-2 bg-[#1a1a24] border border-[#2a2a3a] rotate-45 -z-10 tooltip-arrow-{position}"></div>
+			<div class="absolute size-2 bg-primary rotate-45 -z-10 tooltip-arrow-{position}"></div>
 			{text}
 		</div>
 	{/if}

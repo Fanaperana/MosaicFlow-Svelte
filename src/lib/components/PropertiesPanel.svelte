@@ -1619,8 +1619,8 @@
   }
 
   .pp-kind.edge .pp-kind-icon {
-    background: rgba(163, 113, 247, 0.16);
-    color: #b48cf7;
+    background: var(--purple-soft);
+    color: var(--purple);
   }
 
   .pp-bar-actions {
@@ -1748,7 +1748,7 @@
     padding: 4px 8px;
     border-radius: 5px;
     background: color-mix(in srgb, var(--amber) 12%, transparent);
-    color: #f5b041;
+    color: var(--amber);
     font-size: 11px;
   }
 
@@ -2068,7 +2068,7 @@
     width: 11px;
     height: 11px;
     border-radius: 50%;
-    background: #cfcfd4;
+    background: color-mix(in oklab, var(--foreground) 45%, var(--background));
     transition: transform 0.15s;
   }
 

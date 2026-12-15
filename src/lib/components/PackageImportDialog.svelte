@@ -476,7 +476,7 @@
     padding: 0 6px;
     border-radius: 999px;
     background: color-mix(in srgb, var(--amber) 14%, transparent);
-    color: #f5b041;
+    color: var(--amber);
     font-size: 10.5px;
     line-height: 17px;
   }
@@ -625,7 +625,7 @@
     gap: 6px;
     margin: 0;
     font-size: 11.5px;
-    color: #f5b041;
+    color: var(--amber);
     word-break: break-word;
   }
 

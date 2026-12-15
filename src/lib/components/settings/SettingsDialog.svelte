@@ -738,7 +738,7 @@
     padding: 0;
     border: none;
     border-radius: 999px;
-    background: var(--mf-active);
+    background: var(--input);
     cursor: pointer;
     transition: background 0.15s;
   }
@@ -751,7 +751,7 @@
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    background: #cfcfd4;
+    background: color-mix(in oklab, var(--foreground) 45%, var(--background));
     transition: transform 0.15s;
   }
 
@@ -974,7 +974,7 @@
   }
 
   .mcp-status.running {
-    background: color-mix(in srgb, #22c55e 20%, transparent);
+    background: var(--green-soft);
     color: var(--green);
   }
 

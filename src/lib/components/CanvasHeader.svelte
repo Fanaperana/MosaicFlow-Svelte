@@ -164,7 +164,7 @@
 
   .icon-btn.locked {
     background: color-mix(in srgb, var(--amber) 14%, transparent);
-    color: #f5b041;
+    color: var(--amber);
   }
 
   .locked-badge {
@@ -172,7 +172,7 @@
     padding: 0 8px;
     border-radius: 999px;
     background: color-mix(in srgb, var(--amber) 14%, transparent);
-    color: #f5b041;
+    color: var(--amber);
     font-size: 11px;
     line-height: 20px;
   }

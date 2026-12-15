@@ -309,7 +309,7 @@
     align-items: center;
     gap: 12px;
     padding: 16px;
-    border-bottom: 1px solid #1e1e2e;
+    border-bottom: 1px solid var(--mf-border);
   }
 
   .search-header :global(.search-icon) {
@@ -450,7 +450,7 @@
   }
 
   .result-item :global(.result-arrow) {
-    color: #444;
+    color: var(--faint);
     flex-shrink: 0;
     opacity: 0;
     transition: opacity 0.15s;
@@ -475,7 +475,7 @@
     gap: 16px;
     padding: 12px 16px;
     background: var(--mf-surface-2);
-    border-top: 1px solid #1e1e2e;
+    border-top: 1px solid var(--mf-border);
   }
 
   .hint {

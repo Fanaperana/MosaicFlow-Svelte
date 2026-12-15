@@ -517,8 +517,8 @@
     gap: 8px;
     border: 2px dashed color-mix(in srgb, var(--mf-accent) 70%, transparent);
     border-radius: 14px;
-    background: rgba(13, 17, 23, 0.85);
-    color: #93b4f5;
+    background: color-mix(in srgb, var(--background) 85%, transparent);
+    color: var(--mf-accent);
     pointer-events: none;
   }
 
