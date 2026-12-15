@@ -10,6 +10,8 @@ import CalloutNode from '$lib/components/nodes/knowledge/CalloutNode.svelte';
 import PageNode from '$lib/components/nodes/knowledge/PageNode.svelte';
 import CalendarNode from '$lib/components/nodes/knowledge/CalendarNode.svelte';
 import TimerNode from '$lib/components/nodes/knowledge/TimerNode.svelte';
+import AreaNode from '$lib/components/nodes/ops/AreaNode.svelte';
+import ProcessNode from '$lib/components/nodes/ops/ProcessNode.svelte';
 
 const knowledgeNodes: PluginNodeType[] = [
   {
@@ -118,6 +120,59 @@ const knowledgeNodes: PluginNodeType[] = [
       },
     },
     quickAccess: true,
+  },
+  {
+    type: 'opsArea',
+    label: 'Area',
+    description: 'Head of an operational map column: area, objective, owner, metric',
+    category: 'content',
+    iconName: 'Target',
+    keywords: ['objective', 'department', 'okr', 'goal', 'operational map', 'framework'],
+    component: AreaNode,
+    defaultData: { title: 'Area', objective: '', owner: '', metric: '', target: '', hue: 'blue', icon: 'Target', borderRadius: 8 },
+    dimensions: { minWidth: 360, minHeight: 140, defaultWidth: 640, defaultHeight: 170 },
+    colors: { bg: '#161b26', border: '#34405a', icon: '🎯' },
+    knowledge: {
+      purpose: 'The head of a column in an operational map (one business area or system): its objective and who owns it. Process nodes go below it.',
+      fields: {
+        objective: { type: 'string', description: 'What this area must achieve' },
+        owner: { type: 'string', description: 'Who is accountable' },
+        metric: { type: 'string', description: 'Key metric' },
+        target: { type: 'string', description: 'Target value of the metric' },
+        hue: { type: 'enum', values: ['blue', 'purple', 'teal', 'green', 'amber', 'red', 'pink', 'gray'], description: 'Colour of the column' },
+        icon: { type: 'string', description: 'Lucide icon name, e.g. Wallet, Users, Megaphone' },
+        page: { type: 'string', description: 'Name of a page with the detailed map of this area' },
+      },
+    },
+  },
+  {
+    type: 'opsProcess',
+    label: 'Process',
+    description: 'A business process: owner, tools, steps in columns and document links',
+    category: 'content',
+    iconName: 'Workflow',
+    keywords: ['process', 'procedure', 'sop', 'workflow', 'operational map', 'framework', 'tools'],
+    component: ProcessNode,
+    defaultData: {
+      title: 'Process', purpose: '', status: 'undocumented', owner: '', hue: 'blue', icon: 'Workflow', borderRadius: 8,
+      tools: [], links: [], columns: [{ id: 'steps', heading: 'Steps', items: [] }],
+    },
+    dimensions: { minWidth: 360, minHeight: 160, defaultWidth: 640, defaultHeight: 220 },
+    colors: { bg: '#161b26', border: '#34405a', icon: '⚙️' },
+    knowledge: {
+      purpose: 'One process of an operational map: what it is for, who owns it, the tools used, its steps grouped in up to 4 columns, and links to its documents.',
+      // No bodyField: every field stays in the YAML data, so readers without the app's schema see them all.
+      fields: {
+        purpose: { type: 'string', description: 'What the process is for, one sentence' },
+        status: { type: 'enum', values: ['undocumented', 'draft', 'in-place', 'needs-work'], description: 'How well the process is documented and working' },
+        owner: { type: 'string', description: 'Who runs the process' },
+        tools: { type: 'object[]', description: 'Software used, as {name, domain?}; domain (e.g. xero.com) gives the logo' },
+        columns: { type: 'object[]', description: 'Up to 4 columns of steps, as {id, heading, items: string[]}' },
+        links: { type: 'object[]', description: 'Documents, as {label, url} with an http(s) url' },
+        hue: { type: 'enum', values: ['blue', 'purple', 'teal', 'green', 'amber', 'red', 'pink', 'gray'], description: 'Colour of the title bar' },
+        icon: { type: 'string', description: 'Lucide icon name' },
+      },
+    },
   },
 ];
 

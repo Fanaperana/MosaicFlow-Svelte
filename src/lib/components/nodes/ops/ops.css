@@ -1,0 +1,78 @@
+/* Shared look of operational map blocks. --hue and --hue-soft are set per block from its `hue`. */
+
+.ops-block {
+  --ops-pad: 12px;
+  display: flex;
+  flex-direction: column;
+  margin: -12px; /* the node frame pads its content; blocks draw edge to edge */
+  min-height: calc(100% + 24px);
+  font-family: var(--mf-font-ui);
+  font-size: 12.5px;
+  color: var(--foreground);
+}
+
+.ops-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 var(--ops-pad);
+  background: var(--hue-soft);
+  border-bottom: 1px solid color-mix(in srgb, var(--hue) 25%, transparent);
+  color: var(--hue);
+}
+
+.ops-field {
+  min-width: 0;
+  padding: 2px 4px;
+  margin: 0 -4px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+  resize: none;
+}
+
+.ops-field:hover {
+  background: var(--hover);
+}
+
+.ops-field:focus {
+  border-color: var(--ring);
+  background: var(--card);
+}
+
+.ops-field::placeholder {
+  color: var(--faint);
+}
+
+.ops-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.ops-ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px dashed var(--input);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted-foreground);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ops-ghost-btn:hover {
+  border-style: solid;
+  color: var(--foreground);
+  background: var(--hover);
+}
