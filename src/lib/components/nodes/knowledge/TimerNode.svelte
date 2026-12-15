@@ -566,10 +566,9 @@
     padding: 2px 4px;
     border: 1px solid var(--mf-border);
     border-radius: 4px;
-    background: var(--mf-bg, #0e0f13);
+    background: var(--mf-bg);
     color: var(--mf-text);
     font: inherit;
-    color-scheme: dark;
   }
 
   .settings .check input {

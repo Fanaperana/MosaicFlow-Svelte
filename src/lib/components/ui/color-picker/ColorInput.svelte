@@ -3,6 +3,7 @@
   import tippy, { type Instance } from 'tippy.js';
   import 'tippy.js/dist/tippy.css';
   import { untrack } from 'svelte';
+  import { themedColor } from '$lib/components/nodes/_shared/utils';
   
   interface RgbaColor {
     r: number;
@@ -125,17 +126,19 @@
   const displayColor = $derived(
     rgb.a < 1 ? `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${rgb.a})` : hex
   );
+  // The swatch shows what the canvas renders: stored dark defaults follow the color mode.
+  const swatchColor = $derived(rgb.a < 1 ? displayColor : themedColor(hex));
 </script>
 
 <div class="flex items-center gap-2">
   {#if label}
-    <span class="text-[11px] text-[#8b949e] min-w-15">{label}</span>
+    <span class="text-[11px] text-[var(--muted-foreground)] min-w-15">{label}</span>
   {/if}
   
   <button 
     type="button"
-    class="relative {size === 'md' ? 'size-8' : 'size-6'} min-w-6 min-h-6 rounded border border-[#30363d] cursor-pointer p-0 transition-[border-color] duration-150 ease-in-out hover:border-[#58a6ff] color-swatch-btn"
-    style="--color: {displayColor}"
+    class="relative {size === 'md' ? 'size-8' : 'size-6'} min-w-6 min-h-6 rounded border border-[var(--border)] cursor-pointer p-0 transition-[border-color] duration-150 ease-in-out hover:border-[var(--mf-accent)] color-swatch-btn"
+    style="--color: {swatchColor}"
     bind:this={buttonRef}
     title="Click to pick color"
   ></button>
@@ -177,10 +180,10 @@
 <svelte:head>
   <style>
     .tippy-box[data-theme~='color-picker'] {
-      background: #161b22;
-      border: 1px solid #30363d;
+      background: var(--popover);
+      border: 1px solid var(--border);
       border-radius: 8px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      box-shadow: var(--mf-shadow-float);
     }
 
     .tippy-box[data-theme~='color-picker'] .tippy-content {
@@ -188,23 +191,23 @@
     }
 
     .tippy-box[data-theme~='color-picker'] .wrapper {
-      --cp-bg-color: #161b22;
-      --cp-border-color: #30363d;
-      --cp-input-color: #c9d1d9;
-      --cp-button-hover-color: #21262d;
+      --cp-bg-color: var(--popover);
+      --cp-border-color: var(--border);
+      --cp-input-color: var(--foreground);
+      --cp-button-hover-color: var(--hover);
     }
 
     .tippy-box[data-theme~='color-picker'] input {
-      background: #0d1117 !important;
-      border: 1px solid #30363d !important;
-      color: #c9d1d9 !important;
+      background: var(--background) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--foreground) !important;
       border-radius: 4px !important;
       font-family: var(--mf-font-mono) !important;
       font-size: 11px !important;
     }
 
     .tippy-box[data-theme~='color-picker'] input:focus {
-      border-color: #58a6ff !important;
+      border-color: var(--mf-accent) !important;
       outline: none !important;
     }
 
