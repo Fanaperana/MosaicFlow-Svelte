@@ -84,17 +84,17 @@
 <style>
   .language-select {
     padding: 4px 8px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid #444;
+    background: color-mix(in srgb, var(--foreground) 5%, transparent);
+    border: 1px solid var(--mf-border-strong);
     border-radius: 4px;
-    color: #e0e0e0;
+    color: var(--foreground);
     font-size: 11px;
     outline: none;
     cursor: pointer;
   }
 
   .language-select:focus {
-    border-color: #3b82f6;
+    border-color: var(--mf-accent);
   }
 
   .code-editor-wrapper {
@@ -113,6 +113,6 @@
   }
 
   .node-action-btn.copied {
-    color: #22c55e;
+    color: var(--green);
   }
 </style>

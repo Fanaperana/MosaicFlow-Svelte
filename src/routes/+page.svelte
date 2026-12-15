@@ -406,8 +406,8 @@
   .loader {
     width: 40px;
     height: 40px;
-    border: 3px solid #2a2a3a;
-    border-top-color: #3b82f6;
+    border: 3px solid var(--mf-border-strong);
+    border-top-color: var(--mf-accent);
     border-radius: 50%;
     animation: spin 1s linear infinite;
   }
@@ -417,7 +417,7 @@
   }
 
   .loading-screen p {
-    color: #888;
+    color: var(--muted-foreground);
     font-size: 0.875rem;
   }
   
@@ -503,12 +503,12 @@
   }
   
   :global(::-webkit-scrollbar-thumb) {
-    background: rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, var(--foreground) 10%, transparent);
     border-radius: 3px;
   }
   
   :global(::-webkit-scrollbar-thumb:hover) {
-    background: rgba(255, 255, 255, 0.18);
+    background: color-mix(in srgb, var(--foreground) 18%, transparent);
   }
   
   /* Global button styles */
@@ -529,10 +529,10 @@
   :global(textarea),
   :global(select) {
     font-family: inherit;
-    background: #111118;
-    border: 1px solid #2a2a3a;
+    background: var(--mf-surface-2);
+    border: 1px solid var(--mf-border-strong);
     border-radius: 6px;
-    color: #fafafa;
+    color: var(--foreground);
     padding: 8px 12px;
   }
   
@@ -540,16 +540,16 @@
   :global(textarea:focus),
   :global(select:focus) {
     outline: none;
-    border-color: #3b82f6;
+    border-color: var(--mf-accent);
   }
   
   :global(input::placeholder) {
-    color: #666;
+    color: var(--faint);
   }
   
   /* Global link styles */
   :global(a) {
-    color: #3b82f6;
+    color: var(--blue);
     text-decoration: none;
   }
   

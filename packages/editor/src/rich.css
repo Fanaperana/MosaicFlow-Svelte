@@ -15,7 +15,7 @@
 }
 
 .mf-math-error {
-  color: #f87171;
+  color: var(--red);
   font-family: var(--mf-font-mono);
   border-bottom: 1px dashed currentColor;
 }
@@ -25,10 +25,10 @@
   justify-content: center;
   margin: 0.5em 0;
   padding: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent);
   border-radius: 6px;
   background: rgba(0, 0, 0, 0.2);
-  color: #a1a1aa;
+  color: var(--muted-foreground);
   font-size: 12px;
   overflow: auto;
 }
@@ -39,7 +39,7 @@
 }
 
 .mf-mermaid-error {
-  color: #f87171;
+  color: var(--red);
   font-family: var(--mf-font-mono);
   white-space: pre-wrap;
 }
@@ -49,5 +49,5 @@
 }
 
 .cm-math-source {
-  color: #c4b5fd;
+  color: var(--purple);
 }

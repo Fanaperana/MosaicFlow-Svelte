@@ -256,8 +256,8 @@
     align-items: center;
     gap: 2px;
     padding: 4px;
-    background: #1e1e1e;
-    border: 1px solid #3a3a3a;
+    background: var(--mf-surface-2);
+    border: 1px solid var(--mf-border-strong);
     border-radius: 6px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   }
@@ -272,19 +272,19 @@
     background: transparent;
     border: none;
     border-radius: 4px;
-    color: #9ca3af;
+    color: var(--muted-foreground);
     cursor: pointer;
     transition: all 0.15s ease;
   }
 
   .toolbar-btn:hover {
-    background: #2d2d2d;
-    color: #e5e7eb;
+    background: var(--mf-active);
+    color: var(--foreground);
   }
 
   .toolbar-btn.danger:hover {
-    background: rgba(239, 68, 68, 0.15);
-    color: #ef4444;
+    background: color-mix(in srgb, var(--red) 15%, transparent);
+    color: var(--red);
   }
 
   /* Color picker styles */
@@ -301,17 +301,17 @@
     width: 24px;
     height: 24px;
     padding: 0;
-    background: #2d2d2d;
+    background: var(--mf-active);
     border: 1px solid #4a4a4a;
     border-radius: 4px;
-    color: #9ca3af;
+    color: var(--muted-foreground);
     cursor: pointer;
     transition: all 0.15s ease;
   }
 
   .color-back-btn:hover {
     background: #3d3d3d;
-    color: #e5e7eb;
+    color: var(--foreground);
   }
 
   .color-divider {
@@ -333,7 +333,7 @@
 
   .color-swatch:hover {
     transform: scale(1.15);
-    border-color: rgba(255, 255, 255, 0.3);
+    border-color: color-mix(in srgb, var(--foreground) 30%, transparent);
   }
 
   .color-swatch.active {
@@ -359,7 +359,7 @@
     flex-direction: column;
     gap: 6px;
     padding: 6px;
-    background: #1e1e1e;
+    background: var(--mf-surface-2);
     border-radius: 6px;
   }
 
@@ -373,7 +373,7 @@
 
   .opacity-label {
     font-size: 10px;
-    color: #9ca3af;
+    color: var(--muted-foreground);
     text-align: center;
   }
 
@@ -393,7 +393,7 @@
     width: 14px;
     height: 14px;
     background: #fff;
-    border: 2px solid #3b82f6;
+    border: 2px solid var(--mf-accent);
     border-radius: 50%;
     cursor: pointer;
   }
@@ -402,7 +402,7 @@
     width: 14px;
     height: 14px;
     background: #fff;
-    border: 2px solid #3b82f6;
+    border: 2px solid var(--mf-accent);
     border-radius: 50%;
     cursor: pointer;
   }

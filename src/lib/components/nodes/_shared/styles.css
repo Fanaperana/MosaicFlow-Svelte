@@ -10,7 +10,7 @@
   width: 100%;
   height: 100%;
   font-family: var(--mf-font-mono);
-  color: #e0e0e0;
+  color: var(--foreground);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   overflow: hidden;
   display: flex;
@@ -24,7 +24,7 @@
 }
 
 .mosaic-node.selected {
-  outline: 1px solid #3b82f6;
+  outline: 1px solid var(--mf-accent);
   outline-offset: 1px;
 }
 
@@ -35,8 +35,8 @@
 /* Node header */
 .node-header {
   padding: 8px 12px;
-  background: rgba(255, 255, 255, 0.05);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -83,15 +83,15 @@
 
 .node-action-btn:hover {
   opacity: 1;
-  background: rgba(255, 255, 255, 0.1);
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
 }
 
 .node-action-btn.primary {
-  color: #3b82f6;
+  color: var(--blue);
 }
 
 .node-action-btn.primary:hover {
-  background: rgba(59, 130, 246, 0.1);
+  background: color-mix(in srgb, var(--mf-accent) 10%, transparent);
 }
 
 /* Form fields */
@@ -109,7 +109,7 @@
 .node-field label {
   font-size: 10px;
   text-transform: uppercase;
-  color: #888;
+  color: var(--muted-foreground);
   letter-spacing: 0.5px;
 }
 
@@ -118,8 +118,8 @@
 .node-field select {
   width: 100%;
   padding: 6px 8px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid #444;
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  border: 1px solid var(--mf-border-strong);
   border-radius: 4px;
   color: inherit;
   font-size: 12px;
@@ -130,12 +130,12 @@
 .node-field input:focus,
 .node-field textarea:focus,
 .node-field select:focus {
-  border-color: #3b82f6;
+  border-color: var(--mf-accent);
 }
 
 .node-field input::placeholder,
 .node-field textarea::placeholder {
-  color: #666;
+  color: var(--faint);
 }
 
 /* Field row (side by side) */
@@ -153,26 +153,26 @@
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
-  background: rgba(59, 130, 246, 0.2);
-  color: #60a5fa;
+  background: color-mix(in srgb, var(--mf-accent) 20%, transparent);
+  color: var(--blue);
   border-radius: 12px;
   font-size: 11px;
   gap: 4px;
 }
 
 .node-tag.danger {
-  background: rgba(239, 68, 68, 0.2);
-  color: #f87171;
+  background: color-mix(in srgb, var(--red) 20%, transparent);
+  color: var(--red);
 }
 
 .node-tag.success {
-  background: rgba(34, 197, 94, 0.2);
-  color: #4ade80;
+  background: color-mix(in srgb, var(--green) 20%, transparent);
+  color: var(--green);
 }
 
 .node-tag.warning {
-  background: rgba(234, 179, 8, 0.2);
-  color: #facc15;
+  background: color-mix(in srgb, var(--amber) 20%, transparent);
+  color: var(--amber);
 }
 
 /* Status badges */
@@ -187,23 +187,23 @@
 }
 
 .node-status.pending {
-  background: rgba(156, 163, 175, 0.2);
-  color: #9ca3af;
+  background: color-mix(in srgb, var(--muted-foreground) 20%, transparent);
+  color: var(--muted-foreground);
 }
 
 .node-status.in-progress {
-  background: rgba(59, 130, 246, 0.2);
-  color: #60a5fa;
+  background: color-mix(in srgb, var(--mf-accent) 20%, transparent);
+  color: var(--blue);
 }
 
 .node-status.completed {
-  background: rgba(34, 197, 94, 0.2);
-  color: #4ade80;
+  background: color-mix(in srgb, var(--green) 20%, transparent);
+  color: var(--green);
 }
 
 .node-status.cancelled {
-  background: rgba(239, 68, 68, 0.2);
-  color: #f87171;
+  background: color-mix(in srgb, var(--red) 20%, transparent);
+  color: var(--red);
 }
 
 /* xyflow handle overrides */

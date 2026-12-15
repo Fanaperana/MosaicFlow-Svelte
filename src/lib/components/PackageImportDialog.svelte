@@ -475,7 +475,7 @@
     flex-shrink: 0;
     padding: 0 6px;
     border-radius: 999px;
-    background: rgba(245, 158, 11, 0.14);
+    background: color-mix(in srgb, var(--amber) 14%, transparent);
     color: #f5b041;
     font-size: 10.5px;
     line-height: 17px;
@@ -611,7 +611,7 @@
     gap: 6px;
     margin: 2px 0 0;
     font-size: 11px;
-    color: #f59e0b;
+    color: var(--amber);
   }
 
   .plugins-warn :global(svg) {

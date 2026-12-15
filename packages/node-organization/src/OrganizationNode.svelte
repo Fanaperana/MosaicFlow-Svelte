@@ -95,11 +95,11 @@
     width: 48px;
     height: 48px;
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.05);
+    background: color-mix(in srgb, var(--foreground) 5%, transparent);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #888;
+    color: var(--muted-foreground);
   }
 
   .org-info {
@@ -108,7 +108,7 @@
     gap: 4px;
     margin-top: 8px;
     font-size: 11px;
-    color: #888;
+    color: var(--muted-foreground);
   }
 
   .info-item {
@@ -118,7 +118,7 @@
   }
 
   .info-item a {
-    color: #60a5fa;
+    color: var(--blue);
     text-decoration: none;
   }
 
@@ -129,10 +129,10 @@
   .org-description {
     margin-top: 8px;
     padding: 8px;
-    background: rgba(255, 255, 255, 0.02);
+    background: color-mix(in srgb, var(--foreground) 2%, transparent);
     border-radius: 4px;
     font-size: 11px;
-    color: #999;
+    color: var(--muted-foreground);
     line-height: 1.4;
   }
 </style>

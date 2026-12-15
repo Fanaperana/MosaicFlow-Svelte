@@ -97,11 +97,11 @@
     align-items: center;
     gap: 6px;
     padding: 6px 8px;
-    background: rgba(245, 158, 11, 0.1);
-    border: 1px solid rgba(245, 158, 11, 0.3);
+    background: color-mix(in srgb, var(--amber) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--amber) 30%, transparent);
     border-radius: 4px;
     font-size: 10px;
-    color: #f59e0b;
+    color: var(--amber);
     margin-bottom: 12px;
   }
 
@@ -112,7 +112,7 @@
   .field-label {
     display: block;
     font-size: 10px;
-    color: #888;
+    color: var(--muted-foreground);
     margin-bottom: 4px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -126,43 +126,43 @@
   .password-input {
     flex: 1;
     padding: 8px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid #444;
+    background: color-mix(in srgb, var(--foreground) 5%, transparent);
+    border: 1px solid var(--mf-border-strong);
     border-radius: 4px;
-    color: #e0e0e0;
+    color: var(--foreground);
     font-size: 12px;
     font-family: monospace;
     outline: none;
   }
 
   .password-input:focus {
-    border-color: #3b82f6;
+    border-color: var(--mf-accent);
   }
 
   .toggle-visibility,
   .copy-btn {
     padding: 6px 8px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid #444;
+    background: color-mix(in srgb, var(--foreground) 5%, transparent);
+    border: 1px solid var(--mf-border-strong);
     border-radius: 4px;
-    color: #888;
+    color: var(--muted-foreground);
     cursor: pointer;
   }
 
   .toggle-visibility:hover,
   .copy-btn:hover {
-    background: rgba(255, 255, 255, 0.1);
-    color: #e0e0e0;
+    background: color-mix(in srgb, var(--foreground) 10%, transparent);
+    color: var(--foreground);
   }
 
   .credential-source {
     margin-top: 8px;
     font-size: 11px;
-    color: #666;
+    color: var(--faint);
   }
 
   .credential-source .label {
-    color: #555;
+    color: var(--faint);
   }
 
   .compromised-badge {
@@ -171,12 +171,12 @@
     gap: 6px;
     margin-top: 8px;
     padding: 6px 10px;
-    background: rgba(239, 68, 68, 0.15);
-    border: 1px solid rgba(239, 68, 68, 0.4);
+    background: color-mix(in srgb, var(--red) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--red) 40%, transparent);
     border-radius: 4px;
     font-size: 10px;
     font-weight: 600;
-    color: #ef4444;
+    color: var(--red);
     text-transform: uppercase;
     letter-spacing: 0.5px;
   }

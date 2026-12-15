@@ -848,7 +848,7 @@
   .swatch.custom {
     position: relative;
     overflow: hidden;
-    background: conic-gradient(#f43f5e, #f59e0b, #22c55e, #14b8a6, #5b8def, #8b7cf6, #f43f5e);
+    background: conic-gradient(#f43f5e, #f59e0b, #22c55e, #14b8a6, var(--mf-accent), #8b7cf6, #f43f5e);
   }
 
   .swatch.custom input {
@@ -973,7 +973,7 @@
 
   .mcp-status.running {
     background: color-mix(in srgb, #22c55e 20%, transparent);
-    color: #4ade80;
+    color: var(--green);
   }
 
   .mcp-status.error {

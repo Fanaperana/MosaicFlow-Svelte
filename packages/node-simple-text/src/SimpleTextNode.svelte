@@ -7,7 +7,7 @@
   import { NodeResizer, type NodeProps, type Node } from '@xyflow/svelte';
   import type { SimpleTextNodeData } from './types';
   import { workspace } from '@mosaicflow/node-sdk/store';
-  import { autoFit, hexToRgba } from '@mosaicflow/node-sdk';
+  import { autoFit, hexToRgba, themedColor } from '@mosaicflow/node-sdk';
   import { NodeFloatingToolbar, NodeHandles } from '@mosaicflow/node-sdk';
 
   type SimpleTextNodeType = Node<SimpleTextNodeData, 'simpleText'>;
@@ -36,7 +36,7 @@
   }
 
   const nodeColor = $derived(data.color || '#1a1d21');
-  const textColor = $derived(data.textColor || '#e4e4e7');
+  const textColor = $derived(themedColor(data.textColor || '#e4e4e7'));
   const backgroundColor = $derived(hexToRgba(nodeColor, bgOpacity));
 
   function handleColorChange(newColor: string) {
@@ -69,7 +69,7 @@
   style:background-color={backgroundColor}
   style:border-width="{borderWidth}px"
   style:border-style={borderStyle}
-  style:border-color={data.borderColor || '#27272a'}
+  style:border-color={themedColor(data.borderColor || '#27272a')}
   style:border-radius="{borderRadius}px"
   use:autoFit={{ id }}
 >
@@ -125,7 +125,7 @@
   :global(.handle-style) {
     width: 8px;
     height: 8px;
-    background: #3f3f46;
+    background: var(--mf-active);
     border: 1px solid #52525b;
   }
 

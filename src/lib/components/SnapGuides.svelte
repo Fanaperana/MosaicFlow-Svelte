@@ -81,13 +81,13 @@
     stroke-width: 1;
     stroke-dasharray: 4, 4;
     opacity: 0.9;
-    filter: drop-shadow(0 0 3px rgba(59, 130, 246, 0.6));
+    filter: drop-shadow(0 0 3px color-mix(in srgb, var(--mf-accent) 60%, transparent));
   }
   
   :global(.snap-guides-svg .snap-guide.center-guide) {
     stroke: #8b5cf6;
     stroke-dasharray: 6, 3;
-    filter: drop-shadow(0 0 3px rgba(139, 92, 246, 0.6));
+    filter: drop-shadow(0 0 3px color-mix(in srgb, var(--purple) 60%, transparent));
   }
   
   :global(.snap-guides-svg .snap-guide-endpoint) {

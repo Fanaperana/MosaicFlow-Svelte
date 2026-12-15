@@ -602,6 +602,6 @@
 
   .ed-actions .danger {
     background: transparent;
-    color: #f87171;
+    color: var(--red);
   }
 </style>

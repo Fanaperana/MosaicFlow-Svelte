@@ -101,10 +101,10 @@
   .type-select {
     width: 100%;
     padding: 6px 8px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid #444;
+    background: color-mix(in srgb, var(--foreground) 5%, transparent);
+    border: 1px solid var(--mf-border-strong);
     border-radius: 4px;
-    color: #e0e0e0;
+    color: var(--foreground);
     font-size: 12px;
     outline: none;
     cursor: pointer;
@@ -119,7 +119,7 @@
     min-height: 60px;
     padding: 8px;
     background: rgba(0, 0, 0, 0.3);
-    border: 1px solid #333;
+    border: 1px solid var(--mf-border-strong);
     border-radius: 4px;
     color: #f0f0f0;
     font-size: 11px;
@@ -134,7 +134,7 @@
     bottom: 4px;
     right: 8px;
     font-size: 9px;
-    color: #555;
+    color: var(--faint);
   }
 
   .hash-status {
@@ -146,23 +146,23 @@
     border-radius: 4px;
     font-size: 10px;
     text-transform: uppercase;
-    background: rgba(255, 255, 255, 0.05);
-    color: #888;
+    background: color-mix(in srgb, var(--foreground) 5%, transparent);
+    color: var(--muted-foreground);
   }
 
   .hash-status.malicious {
-    background: rgba(239, 68, 68, 0.1);
-    color: #ef4444;
+    background: color-mix(in srgb, var(--red) 10%, transparent);
+    color: var(--red);
   }
 
   .hash-status.clean {
-    background: rgba(34, 197, 94, 0.1);
-    color: #22c55e;
+    background: color-mix(in srgb, var(--green) 10%, transparent);
+    color: var(--green);
   }
 
   .hash-source {
     margin-top: 8px;
     font-size: 10px;
-    color: #666;
+    color: var(--faint);
   }
 </style>

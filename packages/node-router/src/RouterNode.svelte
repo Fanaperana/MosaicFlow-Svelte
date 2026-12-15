@@ -105,7 +105,7 @@
     display: flex;
     justify-content: center;
     padding: 12px;
-    color: #666;
+    color: var(--faint);
   }
 
   .router-details {
@@ -114,7 +114,7 @@
     gap: 4px;
     margin-top: 8px;
     font-size: 11px;
-    color: #888;
+    color: var(--muted-foreground);
   }
 
   .detail-item {
@@ -127,14 +127,14 @@
   .open-ports {
     margin-top: 12px;
     padding: 8px;
-    background: rgba(255, 255, 255, 0.02);
+    background: color-mix(in srgb, var(--foreground) 2%, transparent);
     border-radius: 4px;
   }
 
   .open-ports .label {
     display: block;
     font-size: 10px;
-    color: #666;
+    color: var(--faint);
     margin-bottom: 6px;
   }
 
@@ -146,11 +146,11 @@
 
   .port-tag {
     padding: 2px 6px;
-    background: rgba(59, 130, 246, 0.1);
-    border: 1px solid rgba(59, 130, 246, 0.3);
+    background: color-mix(in srgb, var(--mf-accent) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--mf-accent) 30%, transparent);
     border-radius: 3px;
     font-size: 10px;
     font-family: monospace;
-    color: #60a5fa;
+    color: var(--blue);
   }
 </style>

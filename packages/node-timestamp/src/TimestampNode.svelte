@@ -8,7 +8,7 @@
   import type { TimestampNodeData } from './types';
   import { Clock } from 'lucide-svelte';
   import { onMount, onDestroy } from 'svelte';
-  import { hexToRgba } from '@mosaicflow/node-sdk';
+  import { hexToRgba, themedColor } from '@mosaicflow/node-sdk';
   import { NodeFloatingToolbar } from '@mosaicflow/node-sdk';
   import { workspace } from '@mosaicflow/node-sdk/store';
 
@@ -39,9 +39,9 @@
   const use24HourFormat = $derived(data.use24HourFormat ?? false); // Default to 12-hour with AM/PM
 
   // Colors
-  const textColor = $derived(data.textColor ?? '#e0e0e0');
+  const textColor = $derived(themedColor(data.textColor ?? '#e0e0e0'));
   const bgColor = $derived(data.color ?? '#1a1d21');
-  const borderColor = $derived(data.borderColor ?? '#333');
+  const borderColor = $derived(themedColor(data.borderColor ?? '#333'));
 
   // Border styling
   const borderWidth = $derived((data.borderWidth as number) ?? 1);
@@ -136,8 +136,8 @@
   minWidth={80}
   minHeight={28}
   isVisible={selected}
-  lineStyle="border-color: #3b82f6"
-  handleStyle="background: #3b82f6; width: 8px; height: 8px; border-radius: 2px;"
+  lineStyle="border-color: var(--mf-accent)"
+  handleStyle="background: var(--mf-accent); width: 8px; height: 8px; border-radius: 2px;"
 />
 
 <div
@@ -217,11 +217,11 @@
     align-items: center;
     gap: 6px;
     font-size: 10px;
-    color: #8b949e;
+    color: var(--muted-foreground);
     text-transform: uppercase;
     letter-spacing: 0.5px;
     padding-bottom: 4px;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
     margin-bottom: 2px;
   }
 
@@ -239,7 +239,7 @@
   }
 
   .timestamp-display :global(.icon) {
-    color: #8b949e;
+    color: var(--muted-foreground);
     flex-shrink: 0;
   }
 
@@ -260,7 +260,7 @@
   }
 
   .empty {
-    color: #8b949e;
+    color: var(--muted-foreground);
     font-size: 11px;
     font-style: italic;
   }
@@ -269,12 +269,12 @@
     width: 8px;
     height: 8px;
     background: #555;
-    border: 1px solid #333;
+    border: 1px solid var(--mf-border-strong);
     border-radius: 2px;
   }
 
   .timestamp-node :global(.svelte-flow__handle:hover) {
     background: #3b82f6;
-    border-color: #3b82f6;
+    border-color: var(--mf-accent);
   }
 </style>

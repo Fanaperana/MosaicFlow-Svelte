@@ -14,6 +14,7 @@
   import { netLabelRects, edgeTagRects } from '$lib/stores/net-label-rects.svelte';
   import { untrack } from 'svelte';
   import NetTag from '$lib/components/nodes/_shared/NetTag.svelte';
+  import { themedColor } from '$lib/components/nodes/_shared/utils';
   import type { NetLabelEnd, NetLabelEndSide, NodeSide } from '$lib/types';
   import { hitsObstacle, roundedPath, routeOrthogonal, sampleBezier, sampleLine, type Point, type Side } from '@mosaicflow/vault-core';
 
@@ -39,9 +40,9 @@
   }: EdgeProps = $props();
 
   // Extract label styling from data for reactive updates
-  const labelColor = $derived((data?.labelColor as string) || '#e0e0e0');
+  const labelColor = $derived(themedColor((data?.labelColor as string) || '#e0e0e0'));
   const labelFontSize = $derived((data?.labelFontSize as number) || 12);
-  const labelBgColor = $derived((data?.labelBgColor as string) || '#1a1d21');
+  const labelBgColor = $derived(themedColor((data?.labelBgColor as string) || '#1a1d21'));
 
   // data.pathType wins; otherwise the edge type itself ('default' means bezier)
   const pathType = $derived((data?.pathType as string) || (type && type !== 'default' ? type : 'bezier'));
@@ -331,8 +332,8 @@
         lit={netLit}
         {selected}
         fontSize={labelFontSize}
-        textColor={data?.labelColor as string | undefined}
-        bgColor={data?.labelBgColor as string | undefined}
+        textColor={data?.labelColor ? themedColor(data.labelColor as string) : undefined}
+        bgColor={data?.labelBgColor ? themedColor(data.labelBgColor as string) : undefined}
         offset
         onmouseenter={(e) => netHover.enter(netName, `edge:${id}:${tag.key}`, e.currentTarget)}
         onmouseleave={() => netHover.leave()}
@@ -393,7 +394,7 @@
   .edge-label-content {
     padding: 2px 6px;
     border-radius: 4px;
-    border: 1px solid #1e1e1e;
+    border: 1px solid var(--mf-canvas);
   }
 
   .glow-edge.net-lit :global(.svelte-flow__edge-path) {

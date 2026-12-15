@@ -9,7 +9,7 @@
   import { workspace } from '@mosaicflow/node-sdk/store';
   import { StickyNote, Check, Pencil } from 'lucide-svelte';
   import { RichMarkdownEditor, richContent } from '@mosaicflow/node-sdk/editor';
-  import { autoFit, hexToRgba, renderMarkdown } from '@mosaicflow/node-sdk';
+  import { autoFit, hexToRgba, renderMarkdown, themedColor } from '@mosaicflow/node-sdk';
   import { NodeFloatingToolbar, NodeHandles } from '@mosaicflow/node-sdk';
 
   type NoteNodeType = Node<NoteNodeData, 'note'>;
@@ -96,8 +96,8 @@
   minWidth={120} 
   minHeight={60} 
   isVisible={selected ?? false}
-  lineStyle="border-color: #3b82f6"
-  handleStyle="background: #3b82f6; width: 8px; height: 8px; border-radius: 2px;"
+  lineStyle="border-color: var(--mf-accent)"
+  handleStyle="background: var(--mf-accent); width: 8px; height: 8px; border-radius: 2px;"
 />
 
 <div 
@@ -107,11 +107,11 @@
   class:locked={isLocked}
   style="
     background: {backgroundColor}; 
-    border-color: {data.borderColor || '#333'}; 
+    border-color: {themedColor(data.borderColor || '#333')}; 
     border-width: {borderWidth}px;
     border-style: {borderStyle};
     border-radius: {borderRadius}px;
-    color: {data.textColor || '#e0e0e0'};
+    color: {themedColor(data.textColor || '#e0e0e0')};
   "
   use:autoFit={{ id }}
 >
@@ -174,7 +174,7 @@
   }
 
   .note-node.selected:not(.customizing) {
-    outline: 1px solid #3b82f6;
+    outline: 1px solid var(--mf-accent);
     outline-offset: 1px;
   }
 
@@ -188,8 +188,8 @@
 
   .node-header {
     padding: 8px 12px;
-    background: rgba(255, 255, 255, 0.05);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, var(--foreground) 5%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
     display: flex;
     align-items: center;
     gap: 8px;
@@ -198,7 +198,7 @@
   .node-icon {
     display: flex;
     align-items: center;
-    color: #888;
+    color: var(--muted-foreground);
   }
 
   .node-title {
@@ -213,7 +213,7 @@
   .edit-btn {
     background: transparent;
     border: none;
-    color: #888;
+    color: var(--muted-foreground);
     cursor: pointer;
     padding: 2px 6px;
     border-radius: 4px;
@@ -222,7 +222,7 @@
   }
 
   .edit-btn:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, var(--foreground) 10%, transparent);
     color: #fff;
   }
 
@@ -241,7 +241,7 @@
     display: block;
     margin: 12px 0 4px;
     padding: 4px 8px;
-    border: 1px dashed rgba(255, 255, 255, 0.2);
+    border: 1px dashed color-mix(in srgb, var(--foreground) 20%, transparent);
     border-radius: 4px;
     background: transparent;
     color: #9aa4b2;
@@ -251,8 +251,8 @@
   }
 
   .show-all:hover {
-    border-color: #3b82f6;
-    color: #e0e0e0;
+    border-color: var(--mf-accent);
+    color: var(--foreground);
   }
 
   .note-preview {
@@ -295,14 +295,14 @@
   }
 
   .markdown-content :global(code) {
-    background: rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, var(--foreground) 10%, transparent);
     padding: 2px 6px;
     border-radius: 3px;
     font-size: 11px;
   }
 
   .markdown-content :global(a) {
-    color: #58a6ff;
+    color: var(--blue);
     text-decoration: none;
   }
 
@@ -338,7 +338,7 @@
   }
 
   .markdown-content :global(li::marker) {
-    color: #888;
+    color: var(--muted-foreground);
   }
 
   .markdown-content :global(li > ul),
@@ -350,7 +350,7 @@
     margin: 8px 0;
     padding-left: 12px;
     border-left: 3px solid #58a6ff;
-    color: #8b949e;
+    color: var(--muted-foreground);
     font-style: italic;
   }
 
@@ -369,7 +369,7 @@
 
   .markdown-content :global(hr) {
     border: none;
-    border-top: 1px solid #30363d;
+    border-top: 1px solid var(--mf-border-strong);
     margin: 12px 0;
   }
 
@@ -402,18 +402,18 @@
 
   .markdown-content :global(th),
   .markdown-content :global(td) {
-    border: 1px solid #30363d;
+    border: 1px solid var(--mf-border-strong);
     padding: 6px 8px;
     text-align: left;
   }
 
   .markdown-content :global(th) {
-    background: rgba(255, 255, 255, 0.05);
+    background: color-mix(in srgb, var(--foreground) 5%, transparent);
     font-weight: 600;
   }
 
   .markdown-content :global(tr:nth-child(even)) {
-    background: rgba(255, 255, 255, 0.02);
+    background: color-mix(in srgb, var(--foreground) 2%, transparent);
   }
 
   /* Images */
@@ -425,7 +425,7 @@
   }
 
   .placeholder {
-    color: #666;
+    color: var(--faint);
     font-style: italic;
     font-size: 12px;
   }

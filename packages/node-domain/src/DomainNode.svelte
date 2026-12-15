@@ -81,18 +81,18 @@
     align-items: center;
     gap: 4px;
     padding: 4px 8px;
-    background: rgba(239, 68, 68, 0.1);
-    border: 1px solid rgba(239, 68, 68, 0.3);
+    background: color-mix(in srgb, var(--red) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--red) 30%, transparent);
     border-radius: 4px;
     font-size: 10px;
-    color: #ef4444;
+    color: var(--red);
     margin-bottom: 8px;
   }
 
   .domain-status.secure {
-    background: rgba(34, 197, 94, 0.1);
-    border-color: rgba(34, 197, 94, 0.3);
-    color: #22c55e;
+    background: color-mix(in srgb, var(--green) 10%, transparent);
+    border-color: color-mix(in srgb, var(--green) 30%, transparent);
+    color: var(--green);
   }
 
   .domain-details {
@@ -101,7 +101,7 @@
     gap: 4px;
     margin-top: 8px;
     font-size: 11px;
-    color: #888;
+    color: var(--muted-foreground);
   }
 
   .detail-item {
@@ -113,14 +113,14 @@
   .nameservers {
     margin-top: 8px;
     padding: 8px;
-    background: rgba(255, 255, 255, 0.02);
+    background: color-mix(in srgb, var(--foreground) 2%, transparent);
     border-radius: 4px;
   }
 
   .nameservers .label {
     display: block;
     font-size: 10px;
-    color: #666;
+    color: var(--faint);
     margin-bottom: 4px;
   }
 
@@ -128,6 +128,6 @@
     display: block;
     font-size: 11px;
     font-family: monospace;
-    color: #60a5fa;
+    color: var(--blue);
   }
 </style>

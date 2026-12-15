@@ -234,7 +234,7 @@ export const COLOR_MODE_KEY = 'mf-color-mode';
 const darkQuery = typeof matchMedia === 'undefined' ? null : matchMedia('(prefers-color-scheme: dark)');
 
 /** Colour themes other than the default only define dark colours, so they force dark mode. */
-function applyColorMode(mode: ColorMode, themeId: string) {
+function applyColorMode(mode: ColorMode, themeId: string): boolean {
   const dark = themeId !== DEFAULT_APP_SETTINGS.appearance.theme || mode === 'dark' || (mode === 'system' && !!darkQuery?.matches);
   document.documentElement.classList.toggle('dark', dark);
   try {
@@ -242,6 +242,7 @@ function applyColorMode(mode: ColorMode, themeId: string) {
   } catch {
     // Storage can be off; the class above still applies.
   }
+  return dark;
 }
 
 /** A setting a plugin contributes to the Settings window. */
@@ -276,6 +277,8 @@ class SettingsStore {
   /** Settings declared by plugins, keyed by plugin id. */
   pluginDefs = $state<Record<string, { name: string; defs: PluginSettingDef[] }>>({});
   filePath = $state('');
+  /** The resolved mode, for components that need it as a value (the canvas library's colorMode). */
+  isDark = $state(true);
 
   private saveTimer: ReturnType<typeof setTimeout> | null = null;
   private pluginListeners = new Map<string, Set<(key: string, value: unknown) => void>>();
@@ -402,7 +405,7 @@ class SettingsStore {
 
     // Theme first, so the user's accent and other settings below take precedence.
     const theme = themeRegistry.get(a.theme) ?? themeRegistry.get(DEFAULT_APP_SETTINGS.appearance.theme);
-    applyColorMode(a.mode, theme?.id ?? DEFAULT_APP_SETTINGS.appearance.theme);
+    this.isDark = applyColorMode(a.mode, theme?.id ?? DEFAULT_APP_SETTINGS.appearance.theme);
     for (const key of this.themeVars) root.style.removeProperty(key);
     this.themeVars = [];
     for (const [key, value] of Object.entries(theme?.variables ?? {})) {

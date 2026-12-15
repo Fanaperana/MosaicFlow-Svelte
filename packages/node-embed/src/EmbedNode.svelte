@@ -10,7 +10,7 @@
   import { Link2, ExternalLink, Unlink } from 'lucide-svelte';
   import { workspace, knowledge, openNode } from '@mosaicflow/node-sdk/store';
   import { nodeRegistry } from '@mosaicflow/node-sdk/registry';
-  import { autoFit, renderMarkdown, NodeHandles } from '@mosaicflow/node-sdk';
+  import { autoFit, renderMarkdown, NodeHandles, themedColor } from '@mosaicflow/node-sdk';
   import type { EmbedNodeData } from './types';
 
   type EmbedNodeType = Node<EmbedNodeData, 'embed'>;
@@ -78,7 +78,7 @@
 <div
   class="embed-node"
   class:selected
-  style="border-color: {data.borderColor || '#4f46e5'}; background: {data.color || '#14152b'}; color: {data.textColor || '#e0e0e0'};"
+  style="border-color: {data.borderColor || '#4f46e5'}; background: {themedColor(data.color || '#14152b')}; color: {themedColor(data.textColor || '#e0e0e0')};"
   use:autoFit={{ id }}
 >
   <div class="embed-header">
@@ -185,7 +185,7 @@
   }
 
   .source.missing {
-    color: #fca5a5;
+    color: var(--red);
   }
 
   .ref-input {

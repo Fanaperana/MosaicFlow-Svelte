@@ -558,7 +558,7 @@
   }
 
   .gv-icon:hover {
-    background: var(--mf-hover, rgba(255, 255, 255, 0.06));
+    background: var(--mf-hover, color-mix(in srgb, var(--foreground) 6%, transparent));
     color: var(--mf-text, #fff);
   }
 
@@ -620,7 +620,7 @@
   }
 
   .gv-seg button.active {
-    background: var(--mf-active, rgba(255, 255, 255, 0.1));
+    background: var(--mf-active, color-mix(in srgb, var(--foreground) 10%, transparent));
     color: var(--mf-text, #fff);
   }
 

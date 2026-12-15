@@ -7,7 +7,7 @@
 <script lang="ts">
   import { type NodeProps, type Node, NodeResizer } from '@xyflow/svelte';
   import type { GroupNodeData } from './types';
-  import { NodeFloatingToolbar } from '@mosaicflow/node-sdk';
+  import { NodeFloatingToolbar, themedColor } from '@mosaicflow/node-sdk';
   import { workspace } from '@mosaicflow/node-sdk/store';
 
   type GroupNodeType = Node<GroupNodeData, 'group'>;
@@ -17,7 +17,7 @@
   // Use standard properties: borderColor for border, color for background
   // Fall back to legacy groupColor/groupBgColor for backwards compatibility
   const groupColor = $derived(data.borderColor || data.groupColor || '#3b82f6');
-  const labelColor = $derived(data.labelColor || data.textColor || groupColor);
+  const labelColor = $derived(themedColor(data.labelColor || data.textColor || groupColor));
   // Default to almost transparent background (5% opacity)
   const bgColor = $derived(data.color || data.groupBgColor || 'rgba(59, 130, 246, 0.05)');
   

@@ -99,7 +99,7 @@
     align-items: center;
     justify-content: center;
     height: 100%;
-    color: #666;
+    color: var(--faint);
     font-size: 12px;
   }
 </style>

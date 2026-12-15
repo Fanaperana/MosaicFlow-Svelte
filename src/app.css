@@ -7,7 +7,8 @@
 @import "@fontsource/pt-mono/400.css";
 @import "@fontsource-variable/inter/wght.css";
 
-@custom-variant dark (&:is(.dark *));
+/* Only the <html> class decides the mode: the canvas library puts its own `dark` class on its wrapper. */
+@custom-variant dark (&:is(html.dark *));
 
 /* Safelist: ensure all spacing/sizing utilities are generated so
    arbitrary class overrides on components (e.g. <Button class="px-6">)
@@ -142,9 +143,45 @@
   --mf-canvas-pattern: var(--mf-canvas-pattern-color);
   --mf-text-scale: 1;
   --mf-icon-scale: 1;
+
+  /* Canvas node colours: defaults and the DESIGN_GUIDE palette (see themedColor in nodes/_shared/utils.ts). */
+  --mf-node-fill: var(--card);
+  --mf-node-border: var(--input);
+  --mf-node-text: var(--foreground);
+  --mf-pal-neutral-border: var(--faint);
+  --mf-pal-violet-fill: color-mix(in oklab, var(--purple) 9%, var(--card));
+  --mf-pal-violet-text: var(--purple);
+  --mf-pal-teal-fill: color-mix(in oklab, var(--teal) 9%, var(--card));
+  --mf-pal-teal-text: var(--teal);
+  --mf-pal-amber-fill: color-mix(in oklab, var(--amber) 9%, var(--card));
+  --mf-pal-amber-text: var(--amber);
+  --mf-pal-blue-fill: color-mix(in oklab, var(--blue) 9%, var(--card));
+  --mf-pal-blue-text: var(--blue);
+  --mf-pal-rose-fill: color-mix(in oklab, var(--red) 9%, var(--card));
+  --mf-pal-rose-text: var(--red);
+  --mf-pal-emerald-fill: color-mix(in oklab, var(--green) 9%, var(--card));
+  --mf-pal-emerald-text: var(--green);
+
+  /* Code syntax colours (VS Code Light+ / Dark+). */
+  --mf-syn-type: #267f99;
+  --mf-syn-const: #0070c1;
+  --mf-syn-keyword: #0000ff;
+  --mf-syn-comment: #008000;
+  --mf-syn-variable: #001080;
+  --mf-syn-number: #098658;
+  --mf-syn-control: #af00db;
+  --mf-syn-string: #a31515;
+  --mf-syn-regexp: #811f3f;
+  --mf-syn-text: var(--foreground);
+  --mf-syn-escape: #ee0000;
+  --mf-syn-function: #795e26;
+  --mf-syn-bracket: #0431fa;
+  --mf-syn-angle: #800000;
+  --mf-syn-link: var(--blue);
+  --mf-syn-invalid: var(--red);
 }
 
-.dark {
+html.dark {
   color-scheme: dark;
   --signal: oklch(0.72 0.19 42);
   --signal-soft: oklch(0.72 0.19 42 / 19%);
@@ -184,6 +221,36 @@
   --gray-soft: oklch(1 0 0 / 9%);
   --mf-canvas-pattern-color: oklch(1 0 0 / 13%);
   --mf-shadow-float: 0 8px 24px oklch(0 0 0 / 45%), 0 1px 3px oklch(0 0 0 / 30%);
+
+  /* The palette keeps the exact fills that maps were designed with on the dark canvas. */
+  --mf-pal-neutral-border: #e5e7eb;
+  --mf-pal-violet-fill: #1d1a2e;
+  --mf-pal-violet-text: #c4b5fd;
+  --mf-pal-teal-fill: #11251f;
+  --mf-pal-teal-text: #5eead4;
+  --mf-pal-amber-fill: #2a2212;
+  --mf-pal-amber-text: #fcd34d;
+  --mf-pal-blue-fill: #121c30;
+  --mf-pal-blue-text: #93c5fd;
+  --mf-pal-rose-fill: #2a1319;
+  --mf-pal-rose-text: #fda4af;
+  --mf-pal-emerald-fill: #0f2219;
+  --mf-pal-emerald-text: #6ee7b7;
+
+  --mf-syn-type: #4ec9b0;
+  --mf-syn-const: #4fc1ff;
+  --mf-syn-keyword: #569cd6;
+  --mf-syn-comment: #6a9955;
+  --mf-syn-variable: #9cdcfe;
+  --mf-syn-number: #b5cea8;
+  --mf-syn-control: #c586c0;
+  --mf-syn-string: #ce9178;
+  --mf-syn-regexp: #d16969;
+  --mf-syn-escape: #d7ba7d;
+  --mf-syn-function: #dcdcaa;
+  --mf-syn-bracket: #ffd700;
+  --mf-syn-angle: #808080;
+  --mf-syn-text: #d4d4d4;
 }
 
 @theme inline {
@@ -245,6 +312,23 @@
   --color-pink: var(--pink);
   --color-pink-soft: var(--pink-soft);
   --color-gray-soft: var(--gray-soft);
+}
+
+/* xyflow reads these; its own defaults follow the library's colorMode class, which does not track
+   the app mode after start-up (see the custom dark variant above). */
+.svelte-flow {
+  --xy-edge-label-background-color: transparent;
+  --xy-edge-label-color: var(--foreground);
+  --xy-controls-button-background-color: var(--popover);
+  --xy-controls-button-background-color-hover: color-mix(in srgb, var(--foreground) 6%, var(--popover));
+  --xy-controls-button-color: var(--muted-foreground);
+  --xy-controls-button-color-hover: var(--foreground);
+  --xy-controls-button-border-color: var(--border);
+  --xy-controls-box-shadow: var(--mf-shadow-float);
+  --xy-selection-background-color: color-mix(in srgb, var(--signal) 8%, transparent);
+  --xy-selection-border: 1px solid color-mix(in srgb, var(--signal) 50%, transparent);
+  --xy-attribution-background-color: transparent;
+  --xy-minimap-background-color: var(--popover);
 }
 
 /* Dropdown lists: the open popup draws the options, so give them the theme surfaces explicitly. */

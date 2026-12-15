@@ -97,7 +97,7 @@
     <!-- Logo and Title -->
     <div class="header">
       <div class="logo">
-        <Layers size={48} strokeWidth={1.5} />
+        <Layers size={26} strokeWidth={1.75} />
       </div>
       <h1>MosaicFlow</h1>
       <p class="tagline">Visual canvas for ideas and research</p>
@@ -234,7 +234,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #0a0a0f 0%, #111118 100%);
+    background: var(--background);
     padding: 2rem;
   }
 
@@ -252,27 +252,25 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 80px;
-    height: 80px;
-    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
-    border-radius: 20px;
-    margin-bottom: 1.5rem;
-    color: white;
+    width: 48px;
+    height: 48px;
+    background: var(--signal);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    color: var(--primary-foreground);
   }
 
   h1 {
-    font-size: 2.5rem;
+    font-family: var(--mf-font-heading);
+    font-size: 22px;
     font-weight: 700;
-    margin: 0 0 0.5rem 0;
-    background: linear-gradient(135deg, #fff 0%, #888 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    margin: 0 0 0.375rem 0;
+    color: var(--foreground);
   }
 
   .tagline {
-    color: #888;
-    font-size: 1rem;
+    color: var(--muted-foreground);
+    font-size: 13px;
     margin: 0;
   }
 
@@ -283,18 +281,18 @@
     align-items: center;
     gap: 1rem;
     padding: 3rem;
-    background: #111118;
-    border: 1px solid #2a2a3a;
-    border-radius: 16px;
+    background: var(--mf-surface-2);
+    border: 1px solid var(--mf-border-strong);
+    border-radius: 12px;
     text-align: center;
   }
 
   .error-container {
-    border-color: #ef4444;
+    border-color: var(--red);
   }
 
   .error-container p {
-    color: #ef4444;
+    color: var(--red);
   }
 
   :global(.animate-spin) {
@@ -307,9 +305,9 @@
   }
 
   .create-form {
-    background: #111118;
-    border: 1px solid #2a2a3a;
-    border-radius: 16px;
+    background: var(--mf-surface-2);
+    border: 1px solid var(--mf-border-strong);
+    border-radius: 12px;
     padding: 2rem;
   }
 
@@ -320,7 +318,7 @@
   }
 
   .form-description {
-    color: #888;
+    color: var(--muted-foreground);
     font-size: 0.875rem;
     margin: 0 0 1.5rem 0;
   }
@@ -335,22 +333,22 @@
     font-size: 0.875rem;
     font-weight: 500;
     margin-bottom: 0.5rem;
-    color: #ccc;
+    color: var(--foreground);
   }
 
   .vault-name-input {
     width: 100%;
     padding: 0.75rem 1rem;
-    background: #0a0a0f;
-    border: 1px solid #2a2a3a;
+    background: var(--mf-surface-2);
+    border: 1px solid var(--mf-border-strong);
     border-radius: 8px;
-    color: #fafafa;
+    color: var(--foreground);
     font-size: 1rem;
   }
 
   .vault-name-input:focus {
     outline: none;
-    border-color: #3b82f6;
+    border-color: var(--mf-accent);
   }
 
   .selected-path {
@@ -358,8 +356,8 @@
     align-items: center;
     gap: 0.75rem;
     padding: 0.75rem 1rem;
-    background: #0a0a0f;
-    border: 1px solid #2a2a3a;
+    background: var(--mf-surface-2);
+    border: 1px solid var(--mf-border-strong);
     border-radius: 8px;
   }
 
@@ -369,13 +367,13 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     font-size: 0.875rem;
-    color: #ccc;
+    color: var(--foreground);
   }
 
   .change-btn {
     background: transparent;
     border: none;
-    color: #3b82f6;
+    color: var(--blue);
     cursor: pointer;
     font-size: 0.875rem;
   }
@@ -386,12 +384,12 @@
 
   .vault-path-preview {
     font-size: 0.75rem;
-    color: #666;
+    color: var(--faint);
     margin: 0.5rem 0 1rem;
   }
 
   .vault-path-preview code {
-    background: #0a0a0f;
+    background: var(--mf-surface-2);
     padding: 0.25rem 0.5rem;
     border-radius: 4px;
     font-family: 'SF Mono', Monaco, monospace;
@@ -416,19 +414,19 @@
     flex-direction: column;
     align-items: center;
     gap: 0.5rem;
-    padding: 2rem 1.5rem;
-    background: #111118;
-    border: 1px solid #2a2a3a;
-    border-radius: 12px;
+    padding: 1.5rem 1.25rem;
+    background: var(--card);
+    border: 1px solid var(--mf-border-strong);
+    border-radius: 8px;
     cursor: pointer;
     transition: all 0.2s;
-    color: #fafafa;
+    color: var(--foreground);
     text-align: center;
   }
 
   .action-card:hover {
-    border-color: #3b82f6;
-    background: #1a1a2e;
+    border-color: var(--mf-accent);
+    background: var(--hover);
   }
 
   .action-card span {
@@ -438,7 +436,7 @@
 
   .action-desc {
     font-size: 0.75rem;
-    color: #666;
+    color: var(--faint);
     margin: 0;
   }
 
@@ -448,7 +446,7 @@
     gap: 0.5rem;
     font-size: 0.875rem;
     font-weight: 500;
-    color: #888;
+    color: var(--muted-foreground);
     margin: 0 0 1rem 0;
   }
 
@@ -463,15 +461,15 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.25rem;
-    background: #111118;
-    border: 1px solid #2a2a3a;
+    background: var(--mf-surface-2);
+    border: 1px solid var(--mf-border-strong);
     border-radius: 8px;
     transition: all 0.2s;
   }
 
   .recent-item:hover {
-    border-color: #3b82f6;
-    background: #1a1a2e;
+    border-color: var(--mf-accent);
+    background: var(--hover);
   }
 
   .recent-info-btn {
@@ -484,7 +482,7 @@
     border: none;
     cursor: pointer;
     text-align: left;
-    color: #fafafa;
+    color: var(--foreground);
   }
 
   .recent-info {
@@ -501,7 +499,7 @@
 
   .recent-path {
     font-size: 0.75rem;
-    color: #666;
+    color: var(--faint);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -515,7 +513,7 @@
 
   .recent-date {
     font-size: 0.75rem;
-    color: #666;
+    color: var(--faint);
     white-space: nowrap;
   }
 
@@ -527,7 +525,7 @@
     height: 32px;
     background: transparent;
     border: none;
-    color: #666;
+    color: var(--faint);
     cursor: pointer;
     border-radius: 6px;
     opacity: 0;
@@ -539,15 +537,15 @@
   }
 
   .delete-btn:hover {
-    color: #ef4444;
-    background: rgba(239, 68, 68, 0.1);
+    color: var(--red);
+    background: color-mix(in srgb, var(--red) 10%, transparent);
   }
 
   .recent-meta :global(.arrow) {
-    color: #666;
+    color: var(--faint);
   }
 
   .recent-item:hover :global(.arrow) {
-    color: #3b82f6;
+    color: var(--blue);
   }
 </style>

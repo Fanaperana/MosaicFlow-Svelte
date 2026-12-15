@@ -111,9 +111,9 @@
   .empty-state {
     padding: 16px;
     text-align: center;
-    color: #666;
+    color: var(--faint);
     font-size: 11px;
-    border: 1px dashed #444;
+    border: 1px dashed var(--mf-border-strong);
     border-radius: 4px;
   }
 
@@ -122,7 +122,7 @@
     align-items: flex-start;
     gap: 6px;
     padding: 6px;
-    background: rgba(255, 255, 255, 0.02);
+    background: color-mix(in srgb, var(--foreground) 2%, transparent);
     border-radius: 4px;
   }
 
@@ -143,23 +143,23 @@
   .link-url-input {
     width: 100%;
     padding: 4px 8px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid #333;
+    background: color-mix(in srgb, var(--foreground) 5%, transparent);
+    border: 1px solid var(--mf-border-strong);
     border-radius: 3px;
-    color: #e0e0e0;
+    color: var(--foreground);
     font-size: 11px;
     outline: none;
   }
 
   .link-label-input:focus,
   .link-url-input:focus {
-    border-color: #3b82f6;
+    border-color: var(--mf-accent);
   }
 
   .link-url-input {
     font-family: monospace;
     font-size: 10px;
-    color: #60a5fa;
+    color: var(--blue);
   }
 
   .link-actions {
@@ -171,27 +171,27 @@
   .link-action-btn {
     padding: 4px;
     background: transparent;
-    border: 1px solid #444;
+    border: 1px solid var(--mf-border-strong);
     border-radius: 3px;
-    color: #888;
+    color: var(--muted-foreground);
     cursor: pointer;
   }
 
   .link-action-btn:hover {
-    background: rgba(255, 255, 255, 0.05);
-    color: #e0e0e0;
+    background: color-mix(in srgb, var(--foreground) 5%, transparent);
+    color: var(--foreground);
   }
 
   .link-action-btn.danger:hover {
-    background: rgba(239, 68, 68, 0.1);
-    border-color: rgba(239, 68, 68, 0.3);
-    color: #ef4444;
+    background: color-mix(in srgb, var(--red) 10%, transparent);
+    border-color: color-mix(in srgb, var(--red) 30%, transparent);
+    color: var(--red);
   }
 
   .link-count {
     margin-top: 8px;
     font-size: 10px;
-    color: #666;
+    color: var(--faint);
     text-align: right;
   }
 </style>

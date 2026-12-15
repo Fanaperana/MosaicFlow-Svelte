@@ -412,7 +412,7 @@
   }
 
   .phase.done {
-    color: #f59e0b;
+    color: var(--amber);
   }
 
   .rounds {

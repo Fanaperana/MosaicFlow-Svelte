@@ -60,79 +60,79 @@
   // Dark theme highlight style for code
   const codeHighlightStyle = HighlightStyle.define([
     // Comments
-    { tag: t.comment, color: '#6a9955', fontStyle: 'italic' },
-    { tag: t.lineComment, color: '#6a9955', fontStyle: 'italic' },
-    { tag: t.blockComment, color: '#6a9955', fontStyle: 'italic' },
-    { tag: t.docComment, color: '#6a9955', fontStyle: 'italic' },
+    { tag: t.comment, color: 'var(--mf-syn-comment)', fontStyle: 'italic' },
+    { tag: t.lineComment, color: 'var(--mf-syn-comment)', fontStyle: 'italic' },
+    { tag: t.blockComment, color: 'var(--mf-syn-comment)', fontStyle: 'italic' },
+    { tag: t.docComment, color: 'var(--mf-syn-comment)', fontStyle: 'italic' },
     
     // Strings
-    { tag: t.string, color: '#ce9178' },
-    { tag: t.special(t.string), color: '#d7ba7d' },
-    { tag: t.regexp, color: '#d16969' },
+    { tag: t.string, color: 'var(--mf-syn-string)' },
+    { tag: t.special(t.string), color: 'var(--mf-syn-escape)' },
+    { tag: t.regexp, color: 'var(--mf-syn-regexp)' },
     
     // Numbers
-    { tag: t.number, color: '#b5cea8' },
-    { tag: t.integer, color: '#b5cea8' },
-    { tag: t.float, color: '#b5cea8' },
+    { tag: t.number, color: 'var(--mf-syn-number)' },
+    { tag: t.integer, color: 'var(--mf-syn-number)' },
+    { tag: t.float, color: 'var(--mf-syn-number)' },
     
     // Keywords
-    { tag: t.keyword, color: '#569cd6' },
-    { tag: t.controlKeyword, color: '#c586c0' },
-    { tag: t.operatorKeyword, color: '#569cd6' },
-    { tag: t.definitionKeyword, color: '#569cd6' },
-    { tag: t.moduleKeyword, color: '#c586c0' },
+    { tag: t.keyword, color: 'var(--mf-syn-keyword)' },
+    { tag: t.controlKeyword, color: 'var(--mf-syn-control)' },
+    { tag: t.operatorKeyword, color: 'var(--mf-syn-keyword)' },
+    { tag: t.definitionKeyword, color: 'var(--mf-syn-keyword)' },
+    { tag: t.moduleKeyword, color: 'var(--mf-syn-control)' },
     
     // Operators
-    { tag: t.operator, color: '#d4d4d4' },
-    { tag: t.compareOperator, color: '#d4d4d4' },
-    { tag: t.arithmeticOperator, color: '#d4d4d4' },
-    { tag: t.logicOperator, color: '#d4d4d4' },
+    { tag: t.operator, color: 'var(--mf-syn-text)' },
+    { tag: t.compareOperator, color: 'var(--mf-syn-text)' },
+    { tag: t.arithmeticOperator, color: 'var(--mf-syn-text)' },
+    { tag: t.logicOperator, color: 'var(--mf-syn-text)' },
     
     // Functions and variables
-    { tag: t.function(t.variableName), color: '#dcdcaa' },
-    { tag: t.definition(t.variableName), color: '#9cdcfe' },
-    { tag: t.variableName, color: '#9cdcfe' },
-    { tag: t.local(t.variableName), color: '#9cdcfe' },
-    { tag: t.special(t.variableName), color: '#4fc1ff' },
+    { tag: t.function(t.variableName), color: 'var(--mf-syn-function)' },
+    { tag: t.definition(t.variableName), color: 'var(--mf-syn-variable)' },
+    { tag: t.variableName, color: 'var(--mf-syn-variable)' },
+    { tag: t.local(t.variableName), color: 'var(--mf-syn-variable)' },
+    { tag: t.special(t.variableName), color: 'var(--mf-syn-const)' },
     
     // Types and classes
-    { tag: t.typeName, color: '#4ec9b0' },
-    { tag: t.className, color: '#4ec9b0' },
-    { tag: t.namespace, color: '#4ec9b0' },
-    { tag: t.macroName, color: '#dcdcaa' },
+    { tag: t.typeName, color: 'var(--mf-syn-type)' },
+    { tag: t.className, color: 'var(--mf-syn-type)' },
+    { tag: t.namespace, color: 'var(--mf-syn-type)' },
+    { tag: t.macroName, color: 'var(--mf-syn-function)' },
     
     // Properties
-    { tag: t.propertyName, color: '#9cdcfe' },
-    { tag: t.definition(t.propertyName), color: '#9cdcfe' },
+    { tag: t.propertyName, color: 'var(--mf-syn-variable)' },
+    { tag: t.definition(t.propertyName), color: 'var(--mf-syn-variable)' },
     
     // Tags (HTML/XML)
-    { tag: t.tagName, color: '#569cd6' },
-    { tag: t.attributeName, color: '#9cdcfe' },
-    { tag: t.attributeValue, color: '#ce9178' },
+    { tag: t.tagName, color: 'var(--mf-syn-keyword)' },
+    { tag: t.attributeName, color: 'var(--mf-syn-variable)' },
+    { tag: t.attributeValue, color: 'var(--mf-syn-string)' },
     
     // Punctuation
-    { tag: t.punctuation, color: '#d4d4d4' },
-    { tag: t.bracket, color: '#ffd700' },
-    { tag: t.angleBracket, color: '#808080' },
-    { tag: t.squareBracket, color: '#ffd700' },
-    { tag: t.brace, color: '#ffd700' },
-    { tag: t.paren, color: '#ffd700' },
+    { tag: t.punctuation, color: 'var(--mf-syn-text)' },
+    { tag: t.bracket, color: 'var(--mf-syn-bracket)' },
+    { tag: t.angleBracket, color: 'var(--mf-syn-angle)' },
+    { tag: t.squareBracket, color: 'var(--mf-syn-bracket)' },
+    { tag: t.brace, color: 'var(--mf-syn-bracket)' },
+    { tag: t.paren, color: 'var(--mf-syn-bracket)' },
     
     // Constants and special
-    { tag: t.bool, color: '#569cd6' },
-    { tag: t.null, color: '#569cd6' },
-    { tag: t.atom, color: '#569cd6' },
-    { tag: t.self, color: '#569cd6' },
+    { tag: t.bool, color: 'var(--mf-syn-keyword)' },
+    { tag: t.null, color: 'var(--mf-syn-keyword)' },
+    { tag: t.atom, color: 'var(--mf-syn-keyword)' },
+    { tag: t.self, color: 'var(--mf-syn-keyword)' },
     
     // Misc
-    { tag: t.heading, color: '#569cd6', fontWeight: 'bold' },
+    { tag: t.heading, color: 'var(--mf-syn-keyword)', fontWeight: 'bold' },
     { tag: t.emphasis, fontStyle: 'italic' },
     { tag: t.strong, fontWeight: 'bold' },
-    { tag: t.link, color: '#3794ff', textDecoration: 'underline' },
-    { tag: t.invalid, color: '#f44747' },
+    { tag: t.link, color: 'var(--mf-syn-link)', textDecoration: 'underline' },
+    { tag: t.invalid, color: 'var(--mf-syn-invalid)' },
   ]);
 
-  // Dark theme for the editor
+  // Editor chrome; colours are theme variables from app.css
   const editorTheme = EditorView.theme({
     '&': {
       height: '100%',
@@ -142,30 +142,30 @@
     '.cm-content': {
       fontFamily: 'var(--mf-font-mono)',
       padding: '4px 0',
-      caretColor: '#fff',
+      caretColor: 'var(--foreground)',
     },
     '.cm-line': {
       padding: '0 4px 0 0',
     },
     '.cm-cursor': {
-      borderLeftColor: '#fff',
+      borderLeftColor: 'var(--foreground)',
       borderLeftWidth: '2px',
     },
     '.cm-selectionBackground': {
-      backgroundColor: 'rgba(59, 130, 246, 0.3) !important',
+      backgroundColor: 'color-mix(in srgb, var(--mf-accent) 30%, transparent) !important',
     },
     '&.cm-focused .cm-selectionBackground': {
-      backgroundColor: 'rgba(59, 130, 246, 0.4) !important',
+      backgroundColor: 'color-mix(in srgb, var(--mf-accent) 40%, transparent) !important',
     },
     '.cm-activeLine': {
-      backgroundColor: 'rgba(255, 255, 255, 0.03)',
+      backgroundColor: 'color-mix(in srgb, var(--foreground) 3%, transparent)',
     },
     '.cm-activeLineGutter': {
-      backgroundColor: 'rgba(255, 255, 255, 0.03)',
+      backgroundColor: 'color-mix(in srgb, var(--foreground) 3%, transparent)',
     },
     '.cm-gutters': {
       backgroundColor: 'transparent',
-      color: '#858585',
+      color: 'var(--faint)',
       border: 'none',
       paddingRight: '4px',
     },
@@ -181,7 +181,7 @@
       outline: '1px solid rgba(255, 215, 0, 0.5)',
     },
     '.cm-placeholder': {
-      color: '#6b7280',
+      color: 'var(--faint)',
       fontStyle: 'italic',
     },
     '.cm-scroller': {

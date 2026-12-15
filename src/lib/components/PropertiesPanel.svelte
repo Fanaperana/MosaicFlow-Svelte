@@ -1741,7 +1741,7 @@
     margin-top: 6px;
     padding: 4px 8px;
     border-radius: 5px;
-    background: rgba(245, 158, 11, 0.12);
+    background: color-mix(in srgb, var(--amber) 12%, transparent);
     color: #f5b041;
     font-size: 11px;
   }

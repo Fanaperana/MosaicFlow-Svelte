@@ -421,7 +421,7 @@
   }
 
   .wl-item.active {
-    background: var(--mf-active, rgba(255, 255, 255, 0.08));
+    background: var(--mf-active, color-mix(in srgb, var(--foreground) 8%, transparent));
     color: var(--mf-text, #fff);
   }
 

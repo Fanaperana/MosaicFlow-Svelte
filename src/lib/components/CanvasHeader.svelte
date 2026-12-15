@@ -163,7 +163,7 @@
   }
 
   .icon-btn.locked {
-    background: rgba(245, 158, 11, 0.14);
+    background: color-mix(in srgb, var(--amber) 14%, transparent);
     color: #f5b041;
   }
 
@@ -171,7 +171,7 @@
     margin-right: 4px;
     padding: 0 8px;
     border-radius: 999px;
-    background: rgba(245, 158, 11, 0.14);
+    background: color-mix(in srgb, var(--amber) 14%, transparent);
     color: #f5b041;
     font-size: 11px;
     line-height: 20px;
@@ -292,20 +292,20 @@
   }
 
   .edit-btn.save {
-    color: #22c55e;
+    color: var(--green);
   }
 
   .edit-btn.save:hover {
-    background: rgba(34, 197, 94, 0.1);
+    background: color-mix(in srgb, var(--green) 10%, transparent);
   }
 
   .edit-btn.cancel {
-    color: #666;
+    color: var(--faint);
   }
 
   .edit-btn.cancel:hover {
-    color: #ef4444;
-    background: rgba(239, 68, 68, 0.1);
+    color: var(--red);
+    background: color-mix(in srgb, var(--red) 10%, transparent);
   }
 
   :global(.animate-spin) {

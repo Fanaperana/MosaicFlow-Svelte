@@ -74,12 +74,12 @@
   .link-preview {
     margin-top: 8px;
     padding: 6px 8px;
-    background: rgba(59, 130, 246, 0.1);
+    background: color-mix(in srgb, var(--mf-accent) 10%, transparent);
     border-radius: 4px;
     font-size: 11px;
   }
 
   .link-display {
-    color: #60a5fa;
+    color: var(--blue);
   }
 </style>

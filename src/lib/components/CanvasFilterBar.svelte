@@ -184,12 +184,12 @@
   .chip:hover,
   .chip.active {
     color: var(--mf-text);
-    border-color: rgba(91, 141, 239, 0.6);
+    border-color: color-mix(in srgb, var(--mf-accent) 60%, transparent);
     background: var(--mf-accent-soft);
   }
 
   .chip.saved {
-    color: #c4b5fd;
+    color: var(--purple);
   }
 
   .chip-count {

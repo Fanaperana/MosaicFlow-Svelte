@@ -42,19 +42,18 @@
     display: block;
     border: 1px solid var(--mf-border);
     border-radius: 6px;
-    background:
-      radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 10px 10px,
+    background: radial-gradient(circle, color-mix(in srgb, var(--foreground) 5%, transparent) 1px, transparent 1px) 0 0 / 10px 10px,
       var(--mf-bg);
   }
 
   rect {
-    fill: rgba(255, 255, 255, 0.07);
-    stroke: rgba(255, 255, 255, 0.16);
+    fill: color-mix(in srgb, var(--foreground) 7%, transparent);
+    stroke: color-mix(in srgb, var(--foreground) 16%, transparent);
     stroke-width: 1;
   }
 
   rect.group {
-    fill: rgba(59, 130, 246, 0.04);
+    fill: color-mix(in srgb, var(--mf-accent) 4%, transparent);
     stroke-dasharray: 3 2;
   }
 

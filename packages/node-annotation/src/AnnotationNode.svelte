@@ -13,7 +13,7 @@
   import type { AnnotationNodeData } from './types';
   import { workspace } from '@mosaicflow/node-sdk/store';
   import { RotateCw } from 'lucide-svelte';
-  import { NodeFloatingToolbar } from '@mosaicflow/node-sdk';
+  import { NodeFloatingToolbar, themedColor } from '@mosaicflow/node-sdk';
 
   type AnnotationNodeType = Node<AnnotationNodeData, 'annotation'>;
 
@@ -195,7 +195,7 @@
     --font-weight: {data.fontWeight || '400'};
     --font-style: {data.fontStyle || 'normal'};
     --font-family: {fontFamily};
-    --text-color: {textColor};
+    --text-color: {themedColor(textColor)};
     --text-align: {data.textAlign || 'left'};
   "
   ondblclick={handleDoubleClick}
@@ -207,7 +207,7 @@
     minHeight={40}
     isVisible={selected ?? false}
     lineStyle="border-color: rgba(59, 130, 246, 0.5); border-style: dashed;"
-    handleStyle="background: #3b82f6; width: 8px; height: 8px; border-radius: 2px;"
+    handleStyle="background: var(--mf-accent); width: 8px; height: 8px; border-radius: 2px;"
   />
   
   <div class="annotation-content">
@@ -284,7 +284,7 @@
   }
 
   .annotation-node.selected {
-    outline: 2px dashed rgba(59, 130, 246, 0.5);
+    outline: 2px dashed color-mix(in srgb, var(--mf-accent) 50%, transparent);
     outline-offset: 2px;
   }
 
@@ -320,7 +320,7 @@
     text-align: var(--text-align);
     line-height: 1.3;
     background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(59, 130, 246, 0.5);
+    border: 1px solid color-mix(in srgb, var(--mf-accent) 50%, transparent);
     border-radius: 4px;
     padding: 4px;
     resize: none;
@@ -329,7 +329,7 @@
   }
 
   .annotation-input::placeholder {
-    color: #555;
+    color: var(--faint);
   }
 
   .annotation-arrow {
@@ -422,7 +422,7 @@
 
   /* Selection state from svelte-flow */
   :global(.svelte-flow__node.selected .annotation-node) {
-    outline: 2px dashed rgba(59, 130, 246, 0.5);
+    outline: 2px dashed color-mix(in srgb, var(--mf-accent) 50%, transparent);
     outline-offset: 2px;
   }
 </style>

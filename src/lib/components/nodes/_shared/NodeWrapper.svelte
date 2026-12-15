@@ -94,8 +94,8 @@
   minWidth={dimensions.minWidth} 
   minHeight={dimensions.minHeight} 
   isVisible={selected && !isLocked}
-  lineStyle="border-color: #3b82f6"
-  handleStyle="background: #3b82f6; width: 8px; height: 8px; border-radius: 2px;"
+  lineStyle="border-color: var(--mf-accent)"
+  handleStyle="background: var(--mf-accent); width: 8px; height: 8px; border-radius: 2px;"
 />
 
 <div 

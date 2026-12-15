@@ -298,7 +298,7 @@
     border-radius: 6px;
     overflow: hidden;
     margin-bottom: 8px;
-    border: 1px solid #333;
+    border: 1px solid var(--mf-border-strong);
   }
 
   :global(.map-display) {
@@ -317,7 +317,7 @@
     align-items: center;
     gap: 6px;
     font-size: 10px;
-    color: #888;
+    color: var(--muted-foreground);
     text-transform: uppercase;
     letter-spacing: 0.5px;
     margin-bottom: 4px;
@@ -332,28 +332,28 @@
   :global(.address-search-icon) {
     position: absolute;
     left: 8px;
-    color: #666;
+    color: var(--faint);
     pointer-events: none;
   }
 
   .address-input {
     width: 100%;
     padding: 8px 8px 8px 28px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid #444;
+    background: color-mix(in srgb, var(--foreground) 5%, transparent);
+    border: 1px solid var(--mf-border-strong);
     border-radius: 4px;
-    color: #e0e0e0;
+    color: var(--foreground);
     font-size: 12px;
     outline: none;
     transition: border-color 0.2s;
   }
 
   .address-input:focus {
-    border-color: #3b82f6;
+    border-color: var(--mf-accent);
   }
 
   .address-input::placeholder {
-    color: #666;
+    color: var(--faint);
   }
 
   .suggestions-dropdown {
@@ -362,8 +362,8 @@
     left: 0;
     right: 0;
     margin-top: 4px;
-    background: #1a1a1a;
-    border: 1px solid #333;
+    background: var(--mf-surface-2);
+    border: 1px solid var(--mf-border-strong);
     border-radius: 6px;
     max-height: 200px;
     overflow-y: auto;
@@ -379,7 +379,7 @@
     padding: 10px 12px;
     background: transparent;
     border: none;
-    color: #e0e0e0;
+    color: var(--foreground);
     font-size: 11px;
     text-align: left;
     cursor: pointer;
@@ -387,17 +387,17 @@
   }
 
   .suggestion-item:hover {
-    background: rgba(59, 130, 246, 0.15);
+    background: color-mix(in srgb, var(--mf-accent) 15%, transparent);
   }
 
   .suggestion-item:not(:last-child) {
-    border-bottom: 1px solid #2a2a2a;
+    border-bottom: 1px solid var(--mf-border-strong);
   }
 
   :global(.suggestion-icon) {
     flex-shrink: 0;
     margin-top: 2px;
-    color: #ef4444;
+    color: var(--red);
   }
 
   .suggestion-text {
@@ -409,7 +409,7 @@
   .coordinates-section {
     margin-top: 12px;
     padding-top: 12px;
-    border-top: 1px solid #333;
+    border-top: 1px solid var(--mf-border-strong);
   }
 
   .coordinates-header {
@@ -418,7 +418,7 @@
 
   .coordinates-label {
     font-size: 10px;
-    color: #666;
+    color: var(--faint);
     text-transform: uppercase;
     letter-spacing: 0.5px;
   }
@@ -437,24 +437,24 @@
 
   .coord-field label {
     font-size: 10px;
-    color: #888;
+    color: var(--muted-foreground);
     text-transform: uppercase;
     letter-spacing: 0.5px;
   }
 
   .coord-input {
     padding: 6px 8px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid #444;
+    background: color-mix(in srgb, var(--foreground) 5%, transparent);
+    border: 1px solid var(--mf-border-strong);
     border-radius: 4px;
-    color: #e0e0e0;
+    color: var(--foreground);
     font-size: 11px;
     font-family: monospace;
     outline: none;
   }
 
   .coord-input:focus {
-    border-color: #3b82f6;
+    border-color: var(--mf-accent);
   }
 
   .coord-display {
@@ -464,11 +464,11 @@
     gap: 6px;
     margin-top: 8px;
     padding: 8px;
-    background: rgba(59, 130, 246, 0.1);
+    background: color-mix(in srgb, var(--mf-accent) 10%, transparent);
     border-radius: 4px;
     font-size: 11px;
     font-family: monospace;
-    color: #60a5fa;
+    color: var(--blue);
   }
 
   /* Animate spin for loader */

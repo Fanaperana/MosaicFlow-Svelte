@@ -114,7 +114,7 @@
   }
 
   .author-avatar-placeholder {
-    background: rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, var(--foreground) 10%, transparent);
   }
 
   .author-info {
@@ -130,7 +130,7 @@
 
   .author-handle {
     font-size: 11px;
-    color: #666;
+    color: var(--faint);
   }
 
   .post-content {
@@ -149,7 +149,7 @@
     min-height: 60px;
     padding: 8px;
     background: transparent;
-    border: 1px solid #333;
+    border: 1px solid var(--mf-border-strong);
     border-radius: 4px;
     color: inherit;
     font-size: 12px;
@@ -162,7 +162,7 @@
     align-items: center;
     gap: 6px;
     font-size: 10px;
-    color: #666;
+    color: var(--faint);
     margin-bottom: 8px;
   }
 
@@ -170,7 +170,7 @@
     display: flex;
     gap: 16px;
     padding-top: 8px;
-    border-top: 1px solid #333;
+    border-top: 1px solid var(--mf-border-strong);
   }
 
   .stat {
@@ -178,6 +178,6 @@
     align-items: center;
     gap: 4px;
     font-size: 11px;
-    color: #666;
+    color: var(--faint);
   }
 </style>

@@ -122,9 +122,9 @@
     gap: 8px;
     padding: 20px;
     background: transparent;
-    border: 2px dashed #444;
+    border: 2px dashed var(--mf-border-strong);
     border-radius: 4px;
-    color: #666;
+    color: var(--faint);
     cursor: pointer;
     font-size: 12px;
     width: 100%;
@@ -132,8 +132,8 @@
   }
 
   .upload-btn:hover {
-    border-color: #555;
-    color: #888;
+    border-color: var(--input);
+    color: var(--muted-foreground);
   }
 
   .snapshot-meta {
@@ -141,7 +141,7 @@
     align-items: center;
     gap: 6px;
     font-size: 10px;
-    color: #666;
+    color: var(--faint);
     margin-bottom: 8px;
   }
 
@@ -155,21 +155,21 @@
   }
 
   .snapshot-hash .label {
-    color: #666;
+    color: var(--faint);
   }
 
   .snapshot-hash .value {
-    color: #888;
+    color: var(--muted-foreground);
     word-break: break-all;
   }
 
   .snapshot-notes {
     margin-top: 8px;
     padding: 8px;
-    background: rgba(255, 255, 255, 0.02);
+    background: color-mix(in srgb, var(--foreground) 2%, transparent);
     border-radius: 4px;
     font-size: 11px;
-    color: #999;
+    color: var(--muted-foreground);
     line-height: 1.4;
   }
 </style>

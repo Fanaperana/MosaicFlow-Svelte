@@ -94,7 +94,7 @@
     gap: 8px;
     padding: 8px 10px;
     border-radius: 8px;
-    background: rgba(245, 158, 11, 0.1);
+    background: color-mix(in srgb, var(--amber) 10%, transparent);
     color: #f5b041;
   }
 
@@ -145,7 +145,7 @@
   }
 
   .card.error {
-    border-color: rgba(239, 100, 97, 0.35);
+    border-color: color-mix(in srgb, var(--red) 35%, transparent);
   }
 
   .head {

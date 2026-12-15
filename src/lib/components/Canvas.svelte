@@ -1147,7 +1147,7 @@
         }}
         defaultMarkerColor="#555555"
         proOptions={{ hideAttribution: true }}
-        colorMode="dark"
+        colorMode={settings.isDark ? 'dark' : 'light'}
       >
     <!-- Snap alignment guides -->
     <SnapGuides guides={snapGuides} />
@@ -1169,7 +1169,7 @@
         pannable
         zoomable
         nodeClass={(n) => (netHover.focusNode === n.id ? 'mf-net-lit mf-net-focus' : netLitIds?.has(n.id) ? 'mf-net-lit' : '')}
-        style="background: #1a1d21; border: 1px solid #333;"
+        style="border: 1px solid var(--mf-border-strong); border-radius: 6px;"
       />
     {/if}
     
@@ -1536,7 +1536,7 @@
 
   :global(.svelte-flow__handle) {
     background: #555555 !important;
-    border: 2px solid #333 !important;
+    border: 2px solid var(--mf-border-strong) !important;
     width: 10px !important;
     height: 10px !important;
     border-radius: 2px !important;
@@ -1554,12 +1554,12 @@
   }
 
   :global(.svelte-flow__minimap-mask) {
-    fill: rgba(0, 0, 0, 0.6) !important;
+    fill: color-mix(in srgb, var(--background) 60%, transparent) !important;
   }
 
   :global(.svelte-flow__minimap-node) {
-    fill: #333 !important;
-    stroke: #555 !important;
+    fill: color-mix(in srgb, var(--faint) 55%, transparent) !important;
+    stroke: transparent !important;
   }
 
   :global(.svelte-flow__minimap-node.mf-net-lit) {
@@ -1586,17 +1586,17 @@
   :global(.svelte-flow__resize-control.handle) {
     width: 8px !important;
     height: 8px !important;
-    background: rgba(59, 130, 246, 0.6) !important;
-    border: 1px solid #3b82f6 !important;
+    background: color-mix(in srgb, var(--mf-accent) 60%, transparent) !important;
+    border: 1px solid var(--mf-accent) !important;
     border-radius: 2px !important;
   }
 
   :global(.svelte-flow__resize-control.handle:hover) {
-    background: #3b82f6 !important;
+    background: var(--mf-accent) !important;
   }
 
   :global(.svelte-flow__resize-control.line) {
-    border-color: rgba(59, 130, 246, 0.3) !important;
+    border-color: color-mix(in srgb, var(--mf-accent) 30%, transparent) !important;
   }
 
   /* Make selection outline more subtle */

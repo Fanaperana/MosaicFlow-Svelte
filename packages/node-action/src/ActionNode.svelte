@@ -118,8 +118,8 @@
     align-items: center;
     gap: 6px;
     padding: 6px 10px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, var(--foreground) 3%, transparent);
+    border: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
     border-radius: 4px;
     font-size: 11px;
     color: var(--status-color);
@@ -133,7 +133,7 @@
   .section-label {
     display: block;
     font-size: 10px;
-    color: #888;
+    color: var(--muted-foreground);
     margin-bottom: 6px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -147,10 +147,10 @@
   .priority-btn {
     flex: 1;
     padding: 6px 8px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid #333;
+    background: color-mix(in srgb, var(--foreground) 3%, transparent);
+    border: 1px solid var(--mf-border-strong);
     border-radius: 4px;
-    color: #888;
+    color: var(--muted-foreground);
     font-size: 10px;
     text-transform: capitalize;
     cursor: pointer;
@@ -158,24 +158,24 @@
   }
 
   .priority-btn:hover {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: #444;
+    background: color-mix(in srgb, var(--foreground) 6%, transparent);
+    border-color: var(--mf-border-strong);
   }
 
   .priority-btn.selected {
-    background: rgba(59, 130, 246, 0.1);
-    border-color: #3b82f6;
-    color: #60a5fa;
+    background: color-mix(in srgb, var(--mf-accent) 10%, transparent);
+    border-color: var(--mf-accent);
+    color: var(--blue);
   }
 
   .assignee {
     margin-top: 10px;
     font-size: 11px;
-    color: #888;
+    color: var(--muted-foreground);
   }
 
   .assignee .label {
-    color: #666;
+    color: var(--faint);
   }
 
   .due-date {
@@ -184,16 +184,16 @@
     gap: 6px;
     margin-top: 8px;
     font-size: 10px;
-    color: #f59e0b;
+    color: var(--amber);
   }
 
   .action-notes {
     margin-top: 10px;
     padding: 8px;
-    background: rgba(255, 255, 255, 0.02);
+    background: color-mix(in srgb, var(--foreground) 2%, transparent);
     border-radius: 4px;
     font-size: 11px;
-    color: #999;
+    color: var(--muted-foreground);
     line-height: 1.4;
   }
 </style>

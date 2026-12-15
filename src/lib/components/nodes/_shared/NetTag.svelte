@@ -65,7 +65,7 @@
 <style>
   /* The tag points away from its node: the tip is on the far side. */
   .net-tag {
-    --bg: var(--fill, color-mix(in srgb, var(--c) 16%, #0d1117));
+    --bg: var(--fill, color-mix(in srgb, var(--c) 16%, var(--mf-canvas)));
     position: relative;
     box-sizing: border-box;
     display: flex;
@@ -75,7 +75,7 @@
     border: 1.5px solid var(--c);
     border-radius: 3px;
     background: var(--bg);
-    color: var(--text, color-mix(in srgb, var(--c) 70%, #ffffff));
+    color: var(--text, color-mix(in srgb, var(--c) 70%, var(--foreground)));
     font-family: var(--mf-font-mono);
     font-weight: 600;
     line-height: 1;
@@ -141,7 +141,7 @@
 
   .net-tag.lit,
   .net-tag.selected {
-    --bg: var(--fill, color-mix(in srgb, var(--c) 35%, #0d1117));
+    --bg: var(--fill, color-mix(in srgb, var(--c) 35%, var(--mf-canvas)));
     box-shadow: 0 0 14px var(--c);
   }
 
@@ -155,7 +155,7 @@
     place-items: center;
     width: 13px;
     height: 13px;
-    border: 1.5px solid #0d1117;
+    border: 1.5px solid var(--mf-canvas);
     border-radius: 50%;
     background: var(--mf-danger, #ef6461);
     color: #fff;

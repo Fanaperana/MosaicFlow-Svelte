@@ -515,7 +515,7 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    border: 2px dashed rgba(91, 141, 239, 0.7);
+    border: 2px dashed color-mix(in srgb, var(--mf-accent) 70%, transparent);
     border-radius: 14px;
     background: rgba(13, 17, 23, 0.85);
     color: #93b4f5;
@@ -603,7 +603,7 @@
   .vault-missing {
     overflow: hidden;
     font-size: 10.5px;
-    color: #f59e0b;
+    color: var(--amber);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -715,7 +715,7 @@
     gap: 6px;
     margin: 6px 8px;
     font-size: 11.5px;
-    color: #f87171;
+    color: var(--red);
     overflow-wrap: anywhere;
   }
 

@@ -144,8 +144,8 @@
   }
 
   .image-content.dragging-over {
-    background: rgba(59, 130, 246, 0.1);
-    border: 2px dashed #3b82f6;
+    background: color-mix(in srgb, var(--mf-accent) 10%, transparent);
+    border: 2px dashed var(--mf-accent);
     border-radius: 4px;
   }
 
@@ -159,7 +159,7 @@
   .caption {
     margin-top: 8px;
     font-size: 11px;
-    color: #888;
+    color: var(--muted-foreground);
     text-align: center;
   }
 
@@ -171,7 +171,7 @@
     height: 100%;
     min-height: 100px;
     gap: 8px;
-    color: #666;
+    color: var(--faint);
   }
 
   .drop-icon {
@@ -193,8 +193,8 @@
     align-items: center;
     gap: 4px;
     padding: 6px 12px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid #444;
+    background: color-mix(in srgb, var(--foreground) 5%, transparent);
+    border: 1px solid var(--mf-border-strong);
     border-radius: 4px;
     color: inherit;
     font-size: 11px;
@@ -202,8 +202,8 @@
   }
 
   .action-btn:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: #555;
+    background: color-mix(in srgb, var(--foreground) 10%, transparent);
+    border-color: var(--input);
   }
 
   .url-input-wrapper {
@@ -217,8 +217,8 @@
   .url-input {
     flex: 1;
     padding: 6px 8px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid #444;
+    background: color-mix(in srgb, var(--foreground) 5%, transparent);
+    border: 1px solid var(--mf-border-strong);
     border-radius: 4px;
     color: inherit;
     font-size: 11px;

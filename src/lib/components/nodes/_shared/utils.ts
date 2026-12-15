@@ -10,9 +10,48 @@
 // ============================================================================
 
 /**
- * Convert hex color to rgba with opacity
+ * Stored colours that were the dark-only defaults and the DESIGN_GUIDE palette. They map to CSS
+ * variables (app.css) that change with light and dark mode, so maps made for the dark canvas stay
+ * readable in light mode. The vault files keep the hex; any other colour is the user's and stays as is.
+ */
+const THEMED_COLORS: Record<string, string> = {
+  '#1e1e1e': 'var(--mf-node-fill)',
+  '#1a1d21': 'var(--mf-node-fill)',
+  '#18181d': 'var(--mf-node-fill)',
+  '#14152b': 'var(--mf-node-fill)',
+  '#333': 'var(--mf-node-border)',
+  '#333333': 'var(--mf-node-border)',
+  '#27272a': 'var(--mf-node-border)',
+  '#e0e0e0': 'var(--mf-node-text)',
+  '#e4e4e7': 'var(--mf-node-text)',
+  '#f5f5f5': 'var(--mf-node-text)',
+  '#0d1117': 'var(--mf-canvas)',
+  '#e5e7eb': 'var(--mf-pal-neutral-border)',
+  '#1d1a2e': 'var(--mf-pal-violet-fill)',
+  '#c4b5fd': 'var(--mf-pal-violet-text)',
+  '#11251f': 'var(--mf-pal-teal-fill)',
+  '#5eead4': 'var(--mf-pal-teal-text)',
+  '#2a2212': 'var(--mf-pal-amber-fill)',
+  '#fcd34d': 'var(--mf-pal-amber-text)',
+  '#121c30': 'var(--mf-pal-blue-fill)',
+  '#93c5fd': 'var(--mf-pal-blue-text)',
+  '#2a1319': 'var(--mf-pal-rose-fill)',
+  '#fda4af': 'var(--mf-pal-rose-text)',
+  '#0f2219': 'var(--mf-pal-emerald-fill)',
+  '#6ee7b7': 'var(--mf-pal-emerald-text)',
+};
+
+/** The theme-aware CSS value for a stored colour; other colours come back unchanged. */
+export function themedColor(color: string): string {
+  return THEMED_COLORS[color.trim().toLowerCase()] ?? color;
+}
+
+/**
+ * Convert hex color to rgba with opacity. Default and palette colours become theme variables.
  */
 export function hexToRgba(hex: string, opacity: number): string {
+  const themed = THEMED_COLORS[hex.trim().toLowerCase()];
+  if (themed) return opacity >= 1 ? themed : `color-mix(in srgb, ${themed} ${Math.round(opacity * 100)}%, transparent)`;
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
   if (result) {
     const r = parseInt(result[1], 16);
@@ -84,8 +123,8 @@ export function getNodeStyles(data: BaseNodeData, defaultColor = '#1a1d21'): Nod
     borderRadius,
     bgOpacity,
     backgroundColor: hexToRgba(baseColor, bgOpacity),
-    borderColor: data.borderColor || '#333',
-    textColor: data.textColor || '#e0e0e0',
+    borderColor: themedColor((data.borderColor as string) || '#333'),
+    textColor: themedColor((data.textColor as string) || '#e0e0e0'),
   };
 }
 

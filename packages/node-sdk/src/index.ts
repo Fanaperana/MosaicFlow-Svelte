@@ -15,6 +15,7 @@ export { default as NodeFloatingToolbar } from '$lib/components/nodes/_shared/No
 // Utilities
 export {
   hexToRgba,
+  themedColor,
   darkenColor,
   lightenColor,
   getNodeStyles,

@@ -7,6 +7,8 @@
 <script lang="ts">
   import { useStore, useSvelteFlow } from '@xyflow/svelte';
   import { netHover, netMembers } from '$lib/stores/net-hover.svelte';
+  import { settings } from '$lib/stores/settings.svelte';
+  import { canvasColor } from '$lib/utils/css-color';
 
   const WIDTH = 200;
   const HEIGHT = 150;
@@ -34,6 +36,13 @@
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, WIDTH, HEIGHT);
+    // Theme colours, read per draw so a light/dark switch shows on the next frame.
+    const css = getComputedStyle(canvas);
+    const token = (name: string, fallback: string) => canvasColor(css.getPropertyValue(name).trim() || fallback);
+    const nodeFill = token('--faint', '#4b5260');
+    const accent = token('--mf-accent', '#5b8def');
+    const surface = token('--background', '#0d1117');
+    const ink = token('--foreground', '#e8e8ea');
 
     const { x: vx, y: vy, zoom } = store.viewport;
     const view = { x: -vx / zoom, y: -vy / zoom, w: store.width / zoom, h: store.height / zoom };
@@ -65,23 +74,30 @@
       const rw = Math.max(1, w * scale);
       const rh = Math.max(1, h * scale);
       if (group) {
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+        ctx.globalAlpha = 0.45;
+        ctx.strokeStyle = nodeFill;
         ctx.strokeRect(tx(x), ty(y), rw, rh);
+        ctx.globalAlpha = 1;
       } else {
-        ctx.fillStyle = selected ? '#5b8def' : '#4b5260';
+        ctx.globalAlpha = selected ? 1 : 0.7;
+        ctx.fillStyle = selected ? accent : nodeFill;
         ctx.fillRect(tx(x), ty(y), rw, rh);
+        ctx.globalAlpha = 1;
       }
     }
 
     // Dim everything outside the viewport, then outline it.
     const [rx, ry, rw, rh] = [tx(view.x), ty(view.y), view.w * scale, view.h * scale];
-    ctx.fillStyle = 'rgba(13, 17, 23, 0.55)';
+    ctx.globalAlpha = 0.55;
+    ctx.fillStyle = surface;
     ctx.beginPath();
     ctx.rect(0, 0, WIDTH, HEIGHT);
     ctx.rect(rx, ry, rw, rh);
     ctx.fill('evenodd');
-    ctx.strokeStyle = 'rgba(232, 232, 234, 0.6)';
+    ctx.globalAlpha = 0.6;
+    ctx.strokeStyle = ink;
     ctx.strokeRect(rx, ry, rw, rh);
+    ctx.globalAlpha = 1;
 
     // Nodes on the hovered net glow above the dimming, so off-screen members stand out too.
     if (litRects.length) {
@@ -108,6 +124,8 @@
     void store.height;
     void netHover.name;
     void netHover.focusNode;
+    void settings.isDark;
+    void settings.current.appearance;
     if (!frame) frame = requestAnimationFrame(draw);
   });
 
@@ -158,9 +176,9 @@
     bottom: 15px;
     left: 15px;
     z-index: 5;
-    border: 1px solid #333;
+    border: 1px solid var(--mf-border-strong);
     border-radius: 4px;
-    background: #1a1d21;
+    background: var(--mf-surface-2);
     cursor: crosshair;
     touch-action: none;
   }
