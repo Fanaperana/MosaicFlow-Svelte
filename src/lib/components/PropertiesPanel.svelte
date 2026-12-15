@@ -112,11 +112,18 @@
       : null
   );
 
+  // Schema fields that the type's own section below already edits; a generic row would repeat them.
+  const DEDICATED_FIELDS: Record<string, readonly string[]> = {
+    annotation: ['arrowPosition'],
+    group: ['label'],
+    timestamp: ['customTimestamp'],
+  };
+
   // Object-valued fields have bespoke editors inside the node itself.
   let schemaFields = $derived(
     selectedNode
       ? Object.entries(nodeRegistry.get(selectedNode.type)?.knowledge?.fields ?? {})
-          .filter(([, f]) => f.type !== 'object' && f.type !== 'object[]')
+          .filter(([key, f]) => f.type !== 'object' && f.type !== 'object[]' && !DEDICATED_FIELDS[selectedNode!.type]?.includes(key))
       : []
   );
 
@@ -890,14 +897,14 @@
             {@const FieldIcon = fieldIcon(field.type)}
             {#if field.type === 'boolean'}
               <label class="prop" title={field.description}>
-                <span class="prop-label"><FieldIcon size={14} />{fieldLabel(key)}</span>
+                <span class="prop-label" title={fieldLabel(key)}><FieldIcon size={14} /><span class="prop-label-text">{fieldLabel(key)}</span></span>
                 <span class="prop-value">
                   <input type="checkbox" class="switch" checked={!!value} onchange={(e) => updateNodeData(key, (e.target as HTMLInputElement).checked)} />
                 </span>
               </label>
             {:else if field.type === 'markdown' || key === bodyField}
               <div class="prop prop-block" title={field.description}>
-                <span class="prop-label"><FieldIcon size={14} />{fieldLabel(key)}</span>
+                <span class="prop-label" title={fieldLabel(key)}><FieldIcon size={14} /><span class="prop-label-text">{fieldLabel(key)}</span></span>
                 <textarea
                   class="pp-textarea"
                   rows="3"
@@ -908,7 +915,7 @@
               </div>
             {:else}
               <div class="prop" title={field.description}>
-                <span class="prop-label"><FieldIcon size={14} />{fieldLabel(key)}</span>
+                <span class="prop-label" title={fieldLabel(key)}><FieldIcon size={14} /><span class="prop-label-text">{fieldLabel(key)}</span></span>
                 {#if field.type === 'enum'}
                   <Select variant="ghost" size="sm" aria-label={fieldLabel(key)} value={typeof value === 'string' ? value : ''}
                     options={[{ value: '', label: 'Empty' }, ...[...new Set(field.values ?? [])].map((o) => ({ value: o, label: o }))]}
@@ -1533,7 +1540,7 @@
 
 <style>
   .properties-panel {
-    --label-w: 96px;
+    --label-w: 104px;
     position: relative;
     width: 272px;
     height: 100vh;
@@ -1838,6 +1845,12 @@
     color: var(--mf-text-2);
     white-space: nowrap;
     overflow: hidden;
+  }
+
+  .prop-label-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .prop-label :global(svg) {
