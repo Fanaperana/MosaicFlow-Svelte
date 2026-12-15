@@ -6,10 +6,11 @@
   import { type NodeProps, type Node } from '@xyflow/svelte';
   import { ChevronLeft, ChevronRight, Plus, Bell, BellOff, Repeat as RepeatIcon, Trash2, CalendarDays, ListTodo, X } from 'lucide-svelte';
   import NodeWrapper from '../_shared/NodeWrapper.svelte';
+  import { Select } from '$lib/components/ui/select';
   import { workspace } from '$lib/stores/workspace.svelte';
   import type { BaseNodeData } from '$lib/types';
   import {
-    type CalendarEvent, REPEAT_LABELS, REMIND_OPTIONS,
+    type CalendarEvent, type Repeat, REPEAT_LABELS, REMIND_OPTIONS,
     ymd, parseDay, addDays, startOfDay, eventsOn, upcoming, formatTime,
   } from '$lib/utils/calendar';
 
@@ -213,19 +214,15 @@
         </div>
         <div class="ed-row">
           <span class="ed-icon"><RepeatIcon size={12} /></span>
-          <select bind:value={draft.repeat}>
-            {#each Object.entries(REPEAT_LABELS) as [value, label] (value)}
-              <option {value}>{label}</option>
-            {/each}
-          </select>
+          <Select size="sm" aria-label="Repeat" value={draft.repeat ?? 'none'}
+            options={Object.entries(REPEAT_LABELS).map(([value, label]) => ({ value, label }))}
+            onchange={(v) => draft && (draft.repeat = v as Repeat)} />
         </div>
         <div class="ed-row">
           <span class="ed-icon">{#if draft.remind == null}<BellOff size={12} />{:else}<Bell size={12} />{/if}</span>
-          <select bind:value={draft.remind}>
-            {#each REMIND_OPTIONS as opt (opt.label)}
-              <option value={opt.value}>{opt.label}</option>
-            {/each}
-          </select>
+          <Select size="sm" aria-label="Reminder" value={String(draft.remind ?? '')}
+            options={REMIND_OPTIONS.map((o) => ({ value: String(o.value ?? ''), label: o.label }))}
+            onchange={(v) => draft && (draft.remind = v === '' ? null : Number(v))} />
         </div>
         <div class="ed-colors">
           {#each COLORS as c (c)}
@@ -511,23 +508,20 @@
   }
 
   .editor input,
-  .editor select,
   .editor textarea {
     min-width: 0;
     padding: 5px 7px;
     border: 1px solid var(--mf-border);
     border-radius: 6px;
-    background: var(--mf-bg, #0e0f13);
+    background: var(--mf-bg);
     color: var(--mf-text);
     font: inherit;
     outline: none;
-    color-scheme: dark;
   }
 
   .editor input:focus,
-  .editor select:focus,
   .editor textarea:focus {
-    border-color: #8b5cf6;
+    border-color: var(--mf-accent);
   }
 
   .ed-title {
@@ -541,8 +535,7 @@
     gap: 6px;
   }
 
-  .ed-row > input,
-  .ed-row > select {
+  .ed-row > input {
     flex: 1;
   }
 

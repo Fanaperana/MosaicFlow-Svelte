@@ -11,6 +11,7 @@ export { default as NodeHeader } from '$lib/components/nodes/_shared/NodeHeader.
 export { default as NodeField } from '$lib/components/nodes/_shared/NodeField.svelte';
 export { default as NodeHandles } from '$lib/components/nodes/_shared/NodeHandles.svelte';
 export { default as NodeFloatingToolbar } from '$lib/components/nodes/_shared/NodeFloatingToolbar.svelte';
+export { Select, type SelectOption } from '$lib/components/ui/select';
 
 // Utilities
 export {

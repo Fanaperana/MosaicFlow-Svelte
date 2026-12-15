@@ -17,6 +17,7 @@
     type MonoFont,
   } from '$lib/stores/settings.svelte';
   import { themeRegistry } from '$lib/kernel/registries/contribution-registry';
+  import { Select } from '$lib/components/ui/select';
   import { keybindings } from '$lib/kernel/keybindings.svelte';
   import KeybindingsSettings from './KeybindingsSettings.svelte';
   import PluginsSettings from './PluginsSettings.svelte';
@@ -228,12 +229,9 @@
                 {#if themeMissing}The selected theme's plugin is off or missing, so the default is shown.{:else}Colors of the interface and canvas. Plugins can add more.{/if}
               </small>
             </div>
-            <select class="control" value={themeMissing ? '' : s.appearance.theme} onchange={(e) => setAppearance({ theme: (e.target as HTMLSelectElement).value })} aria-label="Theme">
-              {#if themeMissing}<option value="" disabled>Unavailable theme</option>{/if}
-              {#each themes as theme (theme.id)}
-                <option value={theme.id}>{theme.name}{theme.pluginId === 'core' ? '' : ' (plugin)'}</option>
-              {/each}
-            </select>
+            <Select class="w-[200px]" aria-label="Theme" value={themeMissing ? '' : s.appearance.theme} placeholder="Unavailable theme"
+              options={themes.map((theme) => ({ value: theme.id, label: `${theme.name}${theme.pluginId === 'core' ? '' : ' (plugin)'}` }))}
+              onchange={(v) => setAppearance({ theme: v })} />
           </div>
           <div class="row">
             <div class="text"><span>Accent color</span><small>Used for selection, focus rings and highlights.</small></div>
@@ -277,14 +275,16 @@
           <div class="row">
             <div class="text"><span>Interface font</span><small>Font for menus, panels and node text.</small></div>
             <div class="stack">
-              <select class="control" value={s.appearance.uiFont} onchange={(e) => setAppearance({ uiFont: (e.target as HTMLSelectElement).value as UiFont })} aria-label="Interface font">
-                <option value="inter">Inter</option>
-                <option value="space-grotesk">Space Grotesk</option>
-                <option value="system">System</option>
-                <option value="serif">Serif</option>
-                <option value="mono">PT Mono</option>
-                <option value="custom">Installed font…</option>
-              </select>
+              <Select class="w-[200px]" aria-label="Interface font" value={s.appearance.uiFont}
+                options={[
+                  { value: 'inter', label: 'Inter' },
+                  { value: 'space-grotesk', label: 'Space Grotesk' },
+                  { value: 'system', label: 'System' },
+                  { value: 'serif', label: 'Serif' },
+                  { value: 'mono', label: 'PT Mono' },
+                  { value: 'custom', label: 'Installed font…' },
+                ]}
+                onchange={(v) => setAppearance({ uiFont: v as UiFont })} />
               {#if s.appearance.uiFont === 'custom'}
                 <input class="control" type="text" placeholder="Font name, e.g. Inter" value={s.appearance.customUiFont}
                   aria-label="Installed interface font" onchange={(e) => setAppearance({ customUiFont: (e.target as HTMLInputElement).value.trim() })} />
@@ -294,12 +294,14 @@
           <div class="row">
             <div class="text"><span>Code font</span><small>Font for code blocks, ids and the code editor.</small></div>
             <div class="stack">
-              <select class="control" value={s.appearance.monoFont} onchange={(e) => setAppearance({ monoFont: (e.target as HTMLSelectElement).value as MonoFont })} aria-label="Code font">
-                <option value="pt-mono">PT Mono</option>
-                <option value="space-mono">Space Mono</option>
-                <option value="system">System monospace</option>
-                <option value="custom">Installed font…</option>
-              </select>
+              <Select class="w-[200px]" aria-label="Code font" value={s.appearance.monoFont}
+                options={[
+                  { value: 'pt-mono', label: 'PT Mono' },
+                  { value: 'space-mono', label: 'Space Mono' },
+                  { value: 'system', label: 'System monospace' },
+                  { value: 'custom', label: 'Installed font…' },
+                ]}
+                onchange={(v) => setAppearance({ monoFont: v as MonoFont })} />
               {#if s.appearance.monoFont === 'custom'}
                 <input class="control" type="text" placeholder="Font name, e.g. JetBrains Mono" value={s.appearance.customMonoFont}
                   aria-label="Installed code font" onchange={(e) => setAppearance({ customMonoFont: (e.target as HTMLInputElement).value.trim() })} />

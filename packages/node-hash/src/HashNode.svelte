@@ -8,7 +8,7 @@
   import type { HashNodeData } from './types';
   import { workspace } from '@mosaicflow/node-sdk/store';
   import { Hash, Copy, CheckCircle, XCircle } from 'lucide-svelte';
-  import { NodeWrapper } from '@mosaicflow/node-sdk';
+  import { NodeWrapper, Select } from '@mosaicflow/node-sdk';
 
   type HashNodeType = Node<HashNodeData, 'hash'>;
 
@@ -55,15 +55,13 @@
   {/snippet}
   
   <div class="hash-type-select">
-    <select 
-      class="type-select nodrag"
+    <Select
+      size="sm"
+      aria-label="Hash algorithm"
       value={hashTypes.includes(algorithm) ? algorithm : 'other'}
-      onchange={(e) => update({ algorithm: (e.target as HTMLSelectElement).value as HashNodeData['algorithm'], type: undefined })}
-    >
-      {#each hashTypes as type (type)}
-        <option value={type}>{type.toUpperCase()}</option>
-      {/each}
-    </select>
+      options={hashTypes.map((type) => ({ value: type, label: type.toUpperCase() }))}
+      onchange={(v) => update({ algorithm: v as HashNodeData['algorithm'], type: undefined })}
+    />
   </div>
   
   <div class="hash-value-wrapper">
@@ -96,18 +94,6 @@
 <style>
   .hash-type-select {
     margin-bottom: 8px;
-  }
-
-  .type-select {
-    width: 100%;
-    padding: 6px 8px;
-    background: color-mix(in srgb, var(--foreground) 5%, transparent);
-    border: 1px solid var(--mf-border-strong);
-    border-radius: 4px;
-    color: var(--foreground);
-    font-size: 12px;
-    outline: none;
-    cursor: pointer;
   }
 
   .hash-value-wrapper {

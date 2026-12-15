@@ -8,7 +8,7 @@
   import type { CodeNodeData } from './types';
   import { workspace } from '@mosaicflow/node-sdk/store';
   import { Code, Copy, Check } from 'lucide-svelte';
-  import { NodeWrapper } from '@mosaicflow/node-sdk';
+  import { NodeWrapper, Select } from '@mosaicflow/node-sdk';
   import { CodeEditor } from '@mosaicflow/node-sdk/editor';
 
   type CodeNodeType = Node<CodeNodeData, 'code'>;
@@ -35,9 +35,8 @@
     workspace.updateNodeData(id, { code: newCode });
   }
 
-  function handleLanguageChange(e: Event) {
-    const target = e.target as HTMLSelectElement;
-    language = target.value;
+  function handleLanguageChange(next: string) {
+    language = next;
     workspace.updateNodeData(id, { language });
   }
 
@@ -57,11 +56,9 @@
   {/snippet}
   
   {#snippet headerActions()}
-    <select class="language-select nodrag" value={language} onchange={handleLanguageChange}>
-      {#each languages as lang (lang)}
-        <option value={lang}>{lang}</option>
-      {/each}
-    </select>
+    <Select size="sm" variant="ghost" class="w-[96px]" aria-label="Language" value={language}
+      options={languages.map((lang) => ({ value: lang, label: lang }))}
+      onchange={handleLanguageChange} />
     <button class="node-action-btn" class:copied onclick={copyCode} title="Copy code">
       {#if copied}
         <Check size={14} strokeWidth={1.5} />
@@ -82,21 +79,6 @@
 </NodeWrapper>
 
 <style>
-  .language-select {
-    padding: 4px 8px;
-    background: color-mix(in srgb, var(--foreground) 5%, transparent);
-    border: 1px solid var(--mf-border-strong);
-    border-radius: 4px;
-    color: var(--foreground);
-    font-size: 11px;
-    outline: none;
-    cursor: pointer;
-  }
-
-  .language-select:focus {
-    border-color: var(--mf-accent);
-  }
-
   .code-editor-wrapper {
     width: 100%;
     height: 100%;

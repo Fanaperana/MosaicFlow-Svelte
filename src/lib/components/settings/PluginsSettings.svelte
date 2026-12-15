@@ -3,6 +3,7 @@
   import { FolderOpen, RefreshCw, TriangleAlert, ShieldAlert, Loader2, Puzzle } from 'lucide-svelte';
   import { pluginStore } from '$lib/stores/plugins.svelte';
   import { settings } from '$lib/stores/settings.svelte';
+  import { Select } from '$lib/components/ui/select';
 </script>
 
 <div class="plugins">
@@ -58,9 +59,8 @@
               {#if def.type === 'toggle'}
                 <input type="checkbox" class="switch" checked={!!value} onchange={(e) => settings.setPluginSetting(m.id, def.key, (e.target as HTMLInputElement).checked)} />
               {:else if def.type === 'select'}
-                <select class="control" value={String(value ?? '')} onchange={(e) => settings.setPluginSetting(m.id, def.key, (e.target as HTMLSelectElement).value)}>
-                  {#each def.options ?? [] as o (o.value)}<option value={o.value}>{o.label}</option>{/each}
-                </select>
+                <Select class="w-[180px]" aria-label={def.label} value={String(value ?? '')} options={def.options ?? []}
+                  onchange={(v) => settings.setPluginSetting(m.id, def.key, v)} />
               {:else if def.type === 'number'}
                 <input class="control num" type="number" value={Number(value ?? 0)} onchange={(e) => settings.setPluginSetting(m.id, def.key, Number((e.target as HTMLInputElement).value))} />
               {:else}

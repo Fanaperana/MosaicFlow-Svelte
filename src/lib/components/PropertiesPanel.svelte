@@ -21,6 +21,7 @@
   import { nodeNetLabels, netMembers, netNameOf } from '$lib/stores/net-hover.svelte';
   import { nodePresets } from '$lib/stores/node-presets.svelte';
   import NodePresetPicker from '$lib/components/NodePresetPicker.svelte';
+  import { Select } from '$lib/components/ui/select';
 
   // Helper: Convert hex + opacity to RGBA string
   function hexToRgba(hex: string, opacity: number): string {
@@ -635,11 +636,18 @@
       <PropertyGroup title="Connection" bind:open={generalOpen}>
         <div class="prop">
           <span class="prop-label"><Spline size={14} />Path</span>
-          <select
-            class="pp-control"
+          <Select
+            variant="ghost"
+            size="sm"
+            aria-label="Path"
             value={selectedEdge.type || 'default'}
-            onchange={(e) => {
-              const edgeType = (e.target as HTMLSelectElement).value;
+            options={[
+              { value: 'default', label: 'Bezier' },
+              { value: 'straight', label: 'Straight' },
+              { value: 'step', label: 'Step' },
+              { value: 'smoothstep', label: 'Smooth step' },
+            ]}
+            onchange={(edgeType) => {
               // Map edge type to path type for GlowEdge
               const pathType = edgeType === 'default' ? 'bezier' : edgeType;
               workspace.updateEdgeWithRefresh(selectedEdge.id, {
@@ -647,12 +655,7 @@
                 data: { ...selectedEdge.data, pathType: pathType as EdgePathType }
               });
             }}
-          >
-            <option value="default">Bezier</option>
-            <option value="straight">Straight</option>
-            <option value="step">Step</option>
-            <option value="smoothstep">Smooth step</option>
-          </select>
+          />
         </div>
 
         <div class="prop">
@@ -907,12 +910,9 @@
               <div class="prop" title={field.description}>
                 <span class="prop-label"><FieldIcon size={14} />{fieldLabel(key)}</span>
                 {#if field.type === 'enum'}
-                  <select class="pp-control" value={typeof value === 'string' ? value : ''} onchange={(e) => updateNodeData(key, (e.target as HTMLSelectElement).value)}>
-                    <option value="">Empty</option>
-                    {#each field.values ?? [] as option, i (i)}
-                      <option value={option}>{option}</option>
-                    {/each}
-                  </select>
+                  <Select variant="ghost" size="sm" aria-label={fieldLabel(key)} value={typeof value === 'string' ? value : ''}
+                    options={[{ value: '', label: 'Empty' }, ...[...new Set(field.values ?? [])].map((o) => ({ value: o, label: o }))]}
+                    onchange={(v) => updateNodeData(key, v)} />
                 {:else if field.type === 'number'}
                   <input
                     class="pp-control"
@@ -1332,15 +1332,17 @@
 
           <div class="prop">
             <span class="prop-label"><ArrowUpRight size={14} />Arrow</span>
-            <select class="pp-control" value={data.arrowPosition || 'bottom-left'} onchange={(e) => updateNodeData('arrowPosition', (e.target as HTMLSelectElement).value)}>
-              <option value="none">None</option>
-              <option value="top-left">Top left ↖</option>
-              <option value="top-right">Top right ↗</option>
-              <option value="bottom-left">Bottom left ↙</option>
-              <option value="bottom-right">Bottom right ↘</option>
-              <option value="left">Left ←</option>
-              <option value="right">Right →</option>
-            </select>
+            <Select variant="ghost" size="sm" aria-label="Arrow" value={data.arrowPosition || 'bottom-left'}
+              options={[
+                { value: 'none', label: 'None' },
+                { value: 'top-left', label: 'Top left ↖' },
+                { value: 'top-right', label: 'Top right ↗' },
+                { value: 'bottom-left', label: 'Bottom left ↙' },
+                { value: 'bottom-right', label: 'Bottom right ↘' },
+                { value: 'left', label: 'Left ←' },
+                { value: 'right', label: 'Right →' },
+              ]}
+              onchange={(v) => updateNodeData('arrowPosition', v)} />
           </div>
 
           <div class="prop">
@@ -1353,11 +1355,9 @@
 
           <div class="prop">
             <span class="prop-label"><RotateCw size={14} />Rotation</span>
-            <select class="pp-control" value={data.arrowRotation || 0} onchange={(e) => updateNodeData('arrowRotation', parseInt((e.target as HTMLSelectElement).value))}>
-              {#each [0, 45, 90, 135, 180, 225, 270, 315] as deg (deg)}
-                <option value={deg}>{deg}°</option>
-              {/each}
-            </select>
+            <Select variant="ghost" size="sm" aria-label="Rotation" value={String(data.arrowRotation || 0)}
+              options={[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => ({ value: String(deg), label: `${deg}°` }))}
+              onchange={(v) => updateNodeData('arrowRotation', parseInt(v))} />
           </div>
 
           <div class="prop">
@@ -1390,23 +1390,27 @@
 
           <div class="prop">
             <span class="prop-label"><Type size={14} />Font</span>
-            <select class="pp-control" value={data.fontFamily || 'mono'} onchange={(e) => updateNodeData('fontFamily', (e.target as HTMLSelectElement).value)}>
-              <option value="mono">Mono</option>
-              <option value="sans">Sans</option>
-              <option value="serif">Serif</option>
-              <option value="hand">Handwritten</option>
-            </select>
+            <Select variant="ghost" size="sm" aria-label="Font" value={data.fontFamily || 'mono'}
+              options={[
+                { value: 'mono', label: 'Mono' },
+                { value: 'sans', label: 'Sans' },
+                { value: 'serif', label: 'Serif' },
+                { value: 'hand', label: 'Handwritten' },
+              ]}
+              onchange={(v) => updateNodeData('fontFamily', v)} />
           </div>
 
           <div class="prop">
             <span class="prop-label"><Bold size={14} />Weight</span>
-            <select class="pp-control" value={data.fontWeight || '400'} onchange={(e) => updateNodeData('fontWeight', (e.target as HTMLSelectElement).value)}>
-              <option value="300">Light</option>
-              <option value="400">Normal</option>
-              <option value="500">Medium</option>
-              <option value="600">Semibold</option>
-              <option value="700">Bold</option>
-            </select>
+            <Select variant="ghost" size="sm" aria-label="Weight" value={String(data.fontWeight || '400')}
+              options={[
+                { value: '300', label: 'Light' },
+                { value: '400', label: 'Normal' },
+                { value: '500', label: 'Medium' },
+                { value: '600', label: 'Semibold' },
+                { value: '700', label: 'Bold' },
+              ]}
+              onchange={(v) => updateNodeData('fontWeight', v)} />
           </div>
 
           <div class="prop">
@@ -1460,12 +1464,14 @@
 
           <div class="prop">
             <span class="prop-label"><Bold size={14} />Weight</span>
-            <select class="pp-control" value={data.fontWeight || 'semibold'} onchange={(e) => updateNodeData('fontWeight', (e.target as HTMLSelectElement).value)}>
-              <option value="normal">Normal</option>
-              <option value="medium">Medium</option>
-              <option value="semibold">Semibold</option>
-              <option value="bold">Bold</option>
-            </select>
+            <Select variant="ghost" size="sm" aria-label="Weight" value={String(data.fontWeight || 'semibold')}
+              options={[
+                { value: 'normal', label: 'Normal' },
+                { value: 'medium', label: 'Medium' },
+                { value: 'semibold', label: 'Semibold' },
+                { value: 'bold', label: 'Bold' },
+              ]}
+              onchange={(v) => updateNodeData('fontWeight', v)} />
           </div>
 
           <div class="prop">
@@ -1868,15 +1874,6 @@
   .pp-textarea::placeholder,
   .tag-input::placeholder {
     color: var(--mf-text-3);
-  }
-
-  select.pp-control {
-    appearance: none;
-    padding-right: 20px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%236e6e76' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 6px center;
-    cursor: pointer;
   }
 
   .pp-control:hover {
