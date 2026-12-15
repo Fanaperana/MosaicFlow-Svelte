@@ -10,6 +10,8 @@
   import { ui } from '$lib/stores/ui.svelte';
   import { openNode } from '$lib/services/navigation';
   import { nodeRegistry } from '$lib/kernel/registries/node-registry';
+  import { settings } from '$lib/stores/settings.svelte';
+  import { canvasColor } from '$lib/utils/css-color';
 
   type GNode = {
     key: string;
@@ -51,10 +53,30 @@
   // Set whenever the picture may have changed; idle frames skip drawing.
   let dirty = true;
 
+  // Canvas colours come from the theme tokens; re-read them when the mode or theme changes.
+  let ink = { page: '#ffffff', note: '#d4d4dc', link: '#8a8a96', focus: '#a78bfa', edge: '#5b8def' };
+  function readInk() {
+    const cs = getComputedStyle(document.documentElement);
+    const token = (name: string, fallback: string) => canvasColor(cs.getPropertyValue(name).trim() || fallback);
+    ink = {
+      page: token('--foreground', ink.page),
+      note: token('--muted-foreground', ink.note),
+      link: token('--faint', ink.link),
+      focus: token('--purple', ink.focus),
+      edge: token('--mf-accent', ink.edge),
+    };
+  }
+  $effect(() => {
+    void settings.isDark;
+    void settings.current.appearance;
+    readInk();
+    dirty = true;
+  });
+
   function colorFor(canvasId: string): string {
     // Golden-angle hues keep neighbouring pages distinct.
     const i = Math.max(0, vaultStore.canvases.findIndex((c) => c.id === canvasId));
-    return `hsl(${(i * 137.508 + 265) % 360}, 65%, 64%)`;
+    return `hsl(${(i * 137.508 + 265) % 360}, 65%, ${settings.isDark ? 64 : 52}%)`;
   }
 
   function radius(n: GNode): number {
@@ -302,7 +324,7 @@
     for (const l of links) {
       const on = focus ? l.a === focus || l.b === focus : matches(l.a) && matches(l.b);
       ctx.globalAlpha = on ? (focus ? 0.9 : l.kind === 'page' ? 0.18 : 0.45) : 0.06;
-      ctx.strokeStyle = focus && on ? '#a78bfa' : l.kind === 'edge' ? '#5b8def' : '#8a8a96';
+      ctx.strokeStyle = focus && on ? ink.focus : l.kind === 'edge' ? ink.edge : ink.link;
       ctx.lineWidth = (l.kind === 'page' ? 0.7 : 1.1) / Math.max(view.k, 0.4);
       if (l.kind === 'page') ctx.setLineDash([3 / view.k, 3 / view.k]);
       ctx.beginPath();
@@ -322,7 +344,7 @@
       ctx.fill();
       if (n === focus || (q && matches(n))) {
         ctx.lineWidth = 2 / view.k;
-        ctx.strokeStyle = '#ffffff';
+        ctx.strokeStyle = ink.page;
         ctx.stroke();
       }
     }
@@ -341,7 +363,7 @@
       if (fade === 0) continue;
       const base = lit(n) ? (n.kind === 'page' ? 0.95 : 0.85) : 0.15;
       ctx.globalAlpha = base * fade;
-      ctx.fillStyle = n.kind === 'page' ? '#ffffff' : '#d4d4dc';
+      ctx.fillStyle = n.kind === 'page' ? ink.page : ink.note;
       ctx.font = `${n.kind === 'page' ? 600 : 400} ${fontPx}px Inter, system-ui, sans-serif`;
       const label = n.label.length > 40 ? `${n.label.slice(0, 39)}…` : n.label;
       ctx.fillText(label, n.x, n.y + radius(n) + 3 / view.k);
@@ -416,7 +438,7 @@
 
   $effect(() => {
     void knowledge.revision;
-    void scope; void showHubs; void showEdges; void showOrphans;
+    void scope; void showHubs; void showEdges; void showOrphans; void settings.isDark;
     void vaultStore.canvases; void vaultStore.currentCanvas;
     untrack(build);
   });
@@ -502,7 +524,7 @@
     position: absolute;
     inset: 0;
     z-index: 300;
-    background: radial-gradient(ellipse at center, #15161c 0%, var(--mf-bg, #0e0f13) 75%);
+    background: radial-gradient(ellipse at center, var(--mf-surface) 0%, var(--mf-bg) 75%);
     overflow: hidden;
   }
 
@@ -632,7 +654,7 @@
   }
 
   .gv-check input {
-    accent-color: #8b5cf6;
+    accent-color: var(--mf-accent);
   }
 
   .gv-legend {

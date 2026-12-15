@@ -127,7 +127,7 @@
   }
 
   .link-grip {
-    color: #444;
+    color: var(--faint);
     cursor: grab;
     padding-top: 4px;
   }

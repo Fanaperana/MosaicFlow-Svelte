@@ -226,7 +226,7 @@
 
   .url-submit {
     padding: 6px 12px;
-    background: #3b82f6;
+    background: var(--mf-accent);
     border: none;
     border-radius: 4px;
     color: white;
@@ -235,6 +235,6 @@
   }
 
   .url-submit:hover {
-    background: #2563eb;
+    background: color-mix(in oklab, var(--mf-accent) 88%, black);
   }
 </style>

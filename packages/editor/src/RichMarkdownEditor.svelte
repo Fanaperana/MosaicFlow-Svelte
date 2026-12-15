@@ -233,22 +233,22 @@
           '.cm-content': {
             fontFamily: 'inherit',
             padding: '8px 0',
-            caretColor: '#fff',
+            caretColor: 'var(--foreground)',
           },
           '.cm-line': {
             padding: '0 4px',
           },
           '.cm-cursor': {
-            borderLeftColor: '#fff',
+            borderLeftColor: 'var(--foreground)',
           },
           '.cm-selectionBackground': {
-            backgroundColor: 'rgba(59, 130, 246, 0.3) !important',
+            backgroundColor: 'color-mix(in srgb, var(--mf-accent) 22%, transparent) !important',
           },
           '&.cm-focused .cm-selectionBackground': {
-            backgroundColor: 'rgba(59, 130, 246, 0.4) !important',
+            backgroundColor: 'color-mix(in srgb, var(--mf-accent) 30%, transparent) !important',
           },
           '.cm-activeLine': {
-            backgroundColor: 'rgba(255, 255, 255, 0.03)',
+            backgroundColor: 'color-mix(in srgb, var(--foreground) 3%, transparent)',
           },
           '.cm-scroller': {
             overflow: 'auto',

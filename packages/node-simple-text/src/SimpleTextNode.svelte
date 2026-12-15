@@ -95,7 +95,7 @@
   }
 
   .simple-text-node.selected {
-    outline: 1px solid rgba(99, 102, 241, 0.5);
+    outline: 1px solid color-mix(in srgb, var(--mf-accent) 50%, transparent);
     outline-offset: 1px;
   }
 
@@ -113,7 +113,7 @@
   }
 
   .text-content::placeholder {
-    color: #52525b;
+    color: var(--faint);
     opacity: 0.7;
   }
 
@@ -126,11 +126,11 @@
     width: 8px;
     height: 8px;
     background: var(--mf-active);
-    border: 1px solid #52525b;
+    border: 1px solid var(--input);
   }
 
   :global(.handle-style:hover) {
-    background: #6366f1;
-    border-color: #818cf8;
+    background: var(--mf-accent);
+    border-color: var(--mf-accent);
   }
 </style>

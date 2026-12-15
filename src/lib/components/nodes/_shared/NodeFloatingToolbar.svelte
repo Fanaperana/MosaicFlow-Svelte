@@ -122,12 +122,12 @@
               --picker-width="120px"
               --slider-width="12px"
               --picker-indicator-size="10px"
-              --focus-color="#3b82f6"
-              --cp-bg-color="#1e1e1e"
-              --cp-border-color="#3a3a3a"
-              --cp-text-color="#e5e7eb"
-              --cp-input-color="#2d2d2d"
-              --cp-button-hover-color="#3a3a3a"
+              --focus-color="var(--mf-accent)"
+              --cp-bg-color="var(--popover)"
+              --cp-border-color="var(--border)"
+              --cp-text-color="var(--foreground)"
+              --cp-input-color="var(--card)"
+              --cp-button-hover-color="var(--hover)"
             />
             {#if onBgOpacityChange}
               <div class="opacity-slider">
@@ -259,7 +259,7 @@
     background: var(--mf-surface-2);
     border: 1px solid var(--mf-border-strong);
     border-radius: 6px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    box-shadow: var(--mf-shadow-float);
   }
 
   .toolbar-btn {
@@ -302,7 +302,7 @@
     height: 24px;
     padding: 0;
     background: var(--mf-active);
-    border: 1px solid #4a4a4a;
+    border: 1px solid var(--input);
     border-radius: 4px;
     color: var(--muted-foreground);
     cursor: pointer;
@@ -310,14 +310,14 @@
   }
 
   .color-back-btn:hover {
-    background: #3d3d3d;
+    background: var(--hover);
     color: var(--foreground);
   }
 
   .color-divider {
     width: 1px;
     height: 20px;
-    background: #3a3a3a;
+    background: var(--border);
     margin: 0 4px;
   }
 
@@ -337,8 +337,8 @@
   }
 
   .color-swatch.active {
-    border-color: #fff;
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+    border-color: var(--foreground);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--foreground) 20%, transparent);
   }
 
   .custom-picker-btn {
@@ -382,7 +382,7 @@
     height: 6px;
     -webkit-appearance: none;
     appearance: none;
-    background: linear-gradient(to right, transparent, #3b82f6);
+    background: linear-gradient(to right, transparent, var(--mf-accent));
     border-radius: 3px;
     cursor: pointer;
   }
@@ -409,7 +409,7 @@
 
   .apply-color-btn {
     padding: 5px 10px;
-    background: #3b82f6;
+    background: var(--mf-accent);
     border: none;
     border-radius: 4px;
     color: #fff;
@@ -420,6 +420,6 @@
   }
 
   .apply-color-btn:hover {
-    background: #2563eb;
+    background: color-mix(in oklab, var(--mf-accent) 88%, black);
   }
 </style>

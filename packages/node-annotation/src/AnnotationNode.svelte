@@ -395,8 +395,8 @@
     transform: translateX(-50%);
     width: 20px;
     height: 20px;
-    background: #3b82f6;
-    border: 2px solid #1e40af;
+    background: var(--mf-accent);
+    border: 2px solid var(--mf-canvas);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -417,7 +417,7 @@
     cursor: grabbing;
     opacity: 1;
     transform: translateX(-50%) scale(1.15);
-    background: #2563eb;
+    background: color-mix(in oklab, var(--mf-accent) 88%, black);
   }
 
   /* Selection state from svelte-flow */

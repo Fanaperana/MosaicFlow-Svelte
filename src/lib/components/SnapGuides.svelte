@@ -77,7 +77,7 @@
 
 <style>
   :global(.snap-guides-svg .snap-guide) {
-    stroke: #3b82f6;
+    stroke: var(--mf-accent);
     stroke-width: 1;
     stroke-dasharray: 4, 4;
     opacity: 0.9;
@@ -85,17 +85,17 @@
   }
   
   :global(.snap-guides-svg .snap-guide.center-guide) {
-    stroke: #8b5cf6;
+    stroke: var(--purple);
     stroke-dasharray: 6, 3;
     filter: drop-shadow(0 0 3px color-mix(in srgb, var(--purple) 60%, transparent));
   }
   
   :global(.snap-guides-svg .snap-guide-endpoint) {
-    fill: #3b82f6;
+    fill: var(--mf-accent);
     opacity: 0.9;
   }
   
   :global(.snap-guides-svg .snap-guide-endpoint.center-endpoint) {
-    fill: #8b5cf6;
+    fill: var(--purple);
   }
 </style>

@@ -223,7 +223,7 @@
 
   .edit-btn:hover {
     background: color-mix(in srgb, var(--foreground) 10%, transparent);
-    color: #fff;
+    color: var(--foreground);
   }
 
   .node-content {
@@ -244,7 +244,7 @@
     border: 1px dashed color-mix(in srgb, var(--foreground) 20%, transparent);
     border-radius: 4px;
     background: transparent;
-    color: #9aa4b2;
+    color: var(--muted-foreground);
     font: inherit;
     font-size: 11px;
     cursor: pointer;
@@ -349,7 +349,7 @@
   .markdown-content :global(blockquote) {
     margin: 8px 0;
     padding-left: 12px;
-    border-left: 3px solid #58a6ff;
+    border-left: 3px solid var(--blue);
     color: var(--muted-foreground);
     font-style: italic;
   }
@@ -384,7 +384,7 @@
   /* Task list (checkboxes) */
   .markdown-content :global(input[type="checkbox"]) {
     margin-right: 6px;
-    accent-color: #3b82f6;
+    accent-color: var(--mf-accent);
   }
 
   .markdown-content :global(li:has(input[type="checkbox"])) {

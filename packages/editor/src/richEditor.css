@@ -22,7 +22,7 @@
 
 .rich-markdown-editor .cm-wikilink-chip {
   color: var(--purple);
-  border-bottom: 1px dashed rgba(167, 139, 250, 0.5);
+  border-bottom: 1px dashed color-mix(in srgb, var(--purple) 50%, transparent);
   cursor: text;
 }
 
@@ -37,7 +37,7 @@
 }
 
 .rich-markdown-editor .cm-wikilink-chip.broken {
-  color: #9b8fb8;
+  color: var(--muted-foreground);
   opacity: 0.7;
 }
 
@@ -129,7 +129,7 @@
 }
 
 .cm-markdoc-renderBlock blockquote {
-  border-left: 3px solid #60a5fa;
+  border-left: 3px solid var(--blue);
   padding-left: 12px;
   margin: 0.5em 0;
   color: var(--muted-foreground);
@@ -189,7 +189,7 @@
 /* Note style */
 .cm-markdoc-note {
   border: 1px solid var(--mf-border-strong);
-  background: rgba(161, 161, 170, 0.1);
+  background: color-mix(in srgb, var(--muted-foreground) 10%, transparent);
   border-radius: 4px;
   display: flex;
   padding: 8px 12px;

@@ -104,10 +104,10 @@
     width: 100%;
     min-height: 60px;
     padding: 8px;
-    background: rgba(0, 0, 0, 0.3);
+    background: var(--mf-bg);
     border: 1px solid var(--mf-border-strong);
     border-radius: 4px;
-    color: #f0f0f0;
+    color: var(--foreground);
     font-size: 11px;
     font-family: 'Fira Code', monospace;
     resize: none;

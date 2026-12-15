@@ -205,7 +205,7 @@
   }
 
   .timestamp-node.selected:not(.customizing) {
-    box-shadow: 0 0 0 1px #3b82f6;
+    box-shadow: 0 0 0 1px var(--mf-accent);
   }
 
   .timestamp-node.multi-line {
@@ -268,13 +268,13 @@
   .timestamp-node :global(.svelte-flow__handle) {
     width: 8px;
     height: 8px;
-    background: #555;
+    background: var(--faint);
     border: 1px solid var(--mf-border-strong);
     border-radius: 2px;
   }
 
   .timestamp-node :global(.svelte-flow__handle:hover) {
-    background: #3b82f6;
+    background: var(--mf-accent);
     border-color: var(--mf-accent);
   }
 </style>

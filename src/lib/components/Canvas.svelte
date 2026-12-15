@@ -1535,15 +1535,15 @@
   }
 
   :global(.svelte-flow__handle) {
-    background: #555555 !important;
-    border: 2px solid var(--mf-border-strong) !important;
+    background: var(--faint) !important;
+    border: 2px solid var(--mf-canvas) !important;
     width: 10px !important;
     height: 10px !important;
     border-radius: 2px !important;
   }
 
   :global(.svelte-flow__handle:hover) {
-    background: #f6b83b !important;
+    background: var(--mf-accent) !important;
   }
 
   :global(.svelte-flow__minimap) {
