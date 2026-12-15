@@ -3,6 +3,8 @@
 import {
   DESIGN_GUIDE,
   KnowledgeIndex,
+  parseOpsArea,
+  parseOpsProcess,
   decodeDataUrl,
   absoluteRects,
   autoLayout,
@@ -618,6 +620,7 @@ export class MosaicOps {
         title: node.title,
         tags: node.tags,
         text: node.text,
+        ...structuredFields(node.type, node.data),
         links: index.outgoing(entry.id, node.id).flatMap(({ node: target }) => (target ? [ref(target)] : [])),
         backlinks: index.backlinks(entry.id, node.id).map(ref),
       };
@@ -1466,4 +1469,11 @@ export class MosaicOps {
     await this.vault.touchCanvas(entry);
     return { moved: targets.length, reroutedEdges: rerouted.length };
   }
+}
+
+/** Typed fields of node types whose data is more than text, so an agent reads them as data. */
+function structuredFields(type: string, data: Record<string, unknown>) {
+  if (type === 'opsProcess') return { fields: parseOpsProcess(data) };
+  if (type === 'opsArea') return { fields: parseOpsArea(data) };
+  return {};
 }

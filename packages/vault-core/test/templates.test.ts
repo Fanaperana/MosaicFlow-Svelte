@@ -1,69 +1,65 @@
 import { describe, expect, it } from 'vitest';
-import { financialOperationsMap, type TemplateNodeSpec } from '../src/templates';
+import { OPS_ICON_NAMES, parseOpsArea, parseOpsProcess } from '../src/ops';
+import { OPS_MAPS, opsMapTemplate, type TemplateNodeSpec } from '../src/templates';
 import { rectsOverlap } from '../src/layout';
 
-// Node types the app ships with; a template using anything else would be skipped on insert.
-const CORE_TYPES = new Set(['note', 'group', 'simpleText']);
+const icons = new Set<string>(OPS_ICON_NAMES);
 
-const rect = (n: TemplateNodeSpec) => ({ x: n.x, y: n.y, width: n.width, height: n.height });
-
-describe('financial operations map template', () => {
-  const { nodes, edges } = financialOperationsMap();
+describe.each(OPS_MAPS.map((m) => [m.name, m] as const))('%s', (_name, map) => {
+  const { nodes, edges } = opsMapTemplate(map);
   const byKey = new Map(nodes.map((n) => [n.key, n]));
 
-  it('has a goal and eight systems, each with an objective and processes', () => {
-    const groups = nodes.filter((n) => n.type === 'group');
-    expect(groups.map((g) => g.data.label)).toEqual([
-      'Accounting', 'Financial Planning', 'Capital Structure', 'Revenue & Receivables',
-      'Expenses & Payables', 'Tax Compliance', 'Cash Management', 'Capital Allocation',
-    ]);
-    for (const g of groups) {
-      const children = nodes.filter((n) => n.parent === g.key);
-      expect(children.some((c) => c.key.endsWith('-objective'))).toBe(true);
-      expect(children.length).toBeGreaterThanOrEqual(4);
-    }
-    expect(byKey.get('goal')?.type).toBe('note');
-  });
-
-  it('uses core node types and unique keys', () => {
+  it('has unique keys and only known node types', () => {
     expect(byKey.size).toBe(nodes.length);
-    for (const n of nodes) expect(CORE_TYPES.has(n.type)).toBe(true);
+    for (const n of nodes) expect(['simpleText', 'group', 'opsArea', 'opsProcess']).toContain(n.type);
   });
 
-  it('leaves every prompt empty', () => {
-    for (const n of nodes.filter((n) => n.type === 'note')) {
-      const content = String(n.data.content);
-      for (const line of content.split('\n').filter((l) => l.startsWith('**'))) expect(line).toMatch(/^\*\*[^*]+:\*\* $/);
+  it('has one column per area with an Area head and its processes', () => {
+    for (const area of map.areas) {
+      const kids = nodes.filter((n) => n.parent === area.key);
+      expect(byKey.get(area.key)?.type).toBe('group');
+      expect(kids.filter((k) => k.type === 'opsArea')).toHaveLength(1);
+      expect(kids.filter((k) => k.type === 'opsProcess')).toHaveLength(area.processes.length);
     }
   });
 
-  it('keeps children inside their group, apart from each other', () => {
-    for (const g of nodes.filter((n) => n.type === 'group')) {
-      const children = nodes.filter((n) => n.parent === g.key);
-      for (const c of children) {
-        expect(byKey.get(c.parent!)?.type).toBe('group');
-        expect(c.x).toBeGreaterThanOrEqual(0);
-        expect(c.y).toBeGreaterThanOrEqual(0);
-        expect(c.x + c.width).toBeLessThanOrEqual(g.width);
-        expect(c.y + c.height).toBeLessThanOrEqual(g.height);
+  it('stores data that the parsers read back unchanged', () => {
+    for (const n of nodes) {
+      if (n.type === 'opsProcess') {
+        const p = parseOpsProcess(n.data);
+        expect(p.columns.length).toBeGreaterThanOrEqual(2);
+        expect(p.columns.length).toBeLessThanOrEqual(4);
+        expect(p.columns.every((c) => c.heading && c.items.length === 0)).toBe(true);
+        expect(p.purpose).not.toBe('');
+        expect(n.data.hue).toBe(p.hue);
       }
-      for (const [i, a] of children.entries())
-        for (const b of children.slice(i + 1)) expect(rectsOverlap(rect(a), rect(b))).toBe(false);
+      if (n.type === 'opsArea') expect(n.data.hue).toBe(parseOpsArea(n.data).hue);
     }
   });
 
-  it('keeps top-level nodes from overlapping', () => {
-    const top = nodes.filter((n) => !n.parent);
-    for (const [i, a] of top.entries())
-      for (const b of top.slice(i + 1)) expect(rectsOverlap(rect(a), rect(b)), `${a.key} / ${b.key}`).toBe(false);
+  it('uses only icons the app can draw', () => {
+    for (const n of nodes) if (typeof n.data.icon === 'string') expect(icons, `${n.key}: ${n.data.icon}`).toContain(n.data.icon);
   });
 
-  it('links the goal to every system, never to a group', () => {
-    // Group nodes are not connectable: the app drops an edge to one without an error.
+  it('keeps children inside their column and nothing overlaps', () => {
+    for (const n of nodes.filter((k) => k.parent)) {
+      const g = byKey.get(n.parent!)!;
+      expect(n.x + n.width).toBeLessThanOrEqual(g.width);
+      expect(n.y + n.height).toBeLessThanOrEqual(g.height);
+    }
+    const check = (list: TemplateNodeSpec[]) => {
+      for (let i = 0; i < list.length; i++)
+        for (let j = i + 1; j < list.length; j++) expect(rectsOverlap(list[i], list[j]), `${list[i].key} / ${list[j].key}`).toBe(false);
+    };
+    check(nodes.filter((n) => !n.parent));
+    for (const area of map.areas) check(nodes.filter((n) => n.parent === area.key));
+  });
+
+  it('links the goal to every Area head, never to a group', () => {
+    expect(edges).toHaveLength(map.areas.length);
     for (const e of edges) {
-      expect(byKey.get(e.from)?.type).toBe('note');
-      expect(byKey.get(e.to)?.type).toBe('note');
+      expect(byKey.get(e.from)?.type).toBe('opsArea');
+      expect(byKey.get(e.to)?.type).toBe('opsArea');
     }
-    expect(edges.filter((e) => e.from === 'goal')).toHaveLength(8);
   });
 });
