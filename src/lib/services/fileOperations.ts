@@ -48,8 +48,11 @@ interface CanvasUIState {
   selected_edges?: string[];
 }
 
-// Load a canvas: canvas.json (metadata + settings), nodes/*.md, edges/*.json
-export async function loadWorkspace(path: string): Promise<boolean> {
+// Load a canvas: canvas.json (metadata + settings), nodes/*.md, edges/*.json.
+// `isCurrent` turns false when a newer load starts (the user switched page again). Every await is
+// followed by that check before the store or the file services change: a stale load must not put
+// one page's nodes in the store while the file services point at another page's folder.
+export async function loadWorkspace(path: string, isCurrent: () => boolean = () => true): Promise<boolean> {
   try {
     const { readTextFile, exists } = await import('@tauri-apps/plugin-fs');
 
@@ -66,6 +69,7 @@ export async function loadWorkspace(path: string): Promise<boolean> {
     // Legacy v1 manifests embed full node objects; v2 manifests only list ids and types.
     const nodeEntries = !manifest || Array.isArray(manifest.nodes) ? [] : Object.entries(manifest.nodes ?? {});
     const isLegacyV1 = !!manifest && !manifest.metadata && nodeEntries.some(([, n]) => 'position' in (n as object));
+    if (!isCurrent()) return false;
 
     // Initialize file services with workspace path
     workspace.initFileServices(path);
@@ -92,12 +96,16 @@ export async function loadWorkspace(path: string): Promise<boolean> {
         console.warn('Bulk canvas read failed, reading files one by one:', error);
         return null;
       });
+      if (!isCurrent()) return false;
       const nodesManifest: Record<string, { type: NodeType }> = {};
       for (const [nodeId, nodeInfo] of nodeEntries) {
         nodesManifest[nodeId] = { type: nodeInfo.type as NodeType };
       }
-      workspace.nodes = await loadAllNodes(nodesManifest, files?.nodes);
-      workspace.edges = await loadAllEdges(files?.edges);
+      const nodes = await loadAllNodes(nodesManifest, files?.nodes);
+      const edges = await loadAllEdges(files?.edges);
+      if (!isCurrent()) return false;
+      workspace.nodes = nodes;
+      workspace.edges = edges;
       workspace.migrateLabelEdges();
     } else {
       // V1 format: Load from full workspace.json (backward compatibility)
@@ -122,6 +130,7 @@ export async function loadWorkspace(path: string): Promise<boolean> {
     try {
       const { invoke } = await import('@tauri-apps/api/core');
       const state = await invoke<CanvasUIState>('load_canvas_state', { canvasPath: path });
+      if (!isCurrent()) return false;
       workspace.loadUIState({
         viewport: state.viewport ?? workspace.viewport,
         selectedNodeIds: state.selected_nodes ?? [],

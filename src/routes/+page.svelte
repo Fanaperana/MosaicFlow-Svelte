@@ -180,8 +180,14 @@
     return () => document.removeEventListener('click', handleContentClick, true);
   });
 
+  // Two loads can overlap (e.g. "New page" reloads the open page while creating the new one);
+  // only the latest may touch the store.
+  let loadToken = 0;
+
   async function loadCurrentCanvas() {
     if (!vaultStore.currentCanvas) return;
+    const token = ++loadToken;
+    const isCurrent = () => token === loadToken;
     
     try {
       viewReady = false;
@@ -198,14 +204,17 @@
       workspace.name = vaultStore.currentCanvas.name;
       
       // Try to load existing workspace data
-      const success = await loadWorkspace(vaultStore.currentCanvas.path);
+      const canvas = vaultStore.currentCanvas;
+      const success = await loadWorkspace(canvas.path, isCurrent);
+      if (!isCurrent()) return;
       if (!success) {
         // If no workspace.json exists yet, that's fine - we just start fresh
         console.log('No existing workspace data, starting fresh');
       }
-      knowledge.attachLive(vaultStore.currentCanvas.id);
+      knowledge.attachLive(canvas.id);
       const focused = await consumePendingFocus();
-      showLoadedCanvas(vaultStore.currentCanvas.id, focused);
+      if (!isCurrent()) return;
+      showLoadedCanvas(canvas.id, focused);
     } catch (err) {
       console.error('Failed to load canvas:', err);
     }
