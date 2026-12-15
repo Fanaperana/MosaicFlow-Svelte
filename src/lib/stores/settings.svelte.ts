@@ -104,7 +104,7 @@ export interface AppSettings {
 export const DEFAULT_APP_SETTINGS: AppSettings = {
   general: { hoverPreviews: true, previewDelay: 380, confirmDelete: true },
   appearance: {
-    mode: 'dark',
+    mode: 'system',
     theme: 'core.default',
     accent: 'signal',
     uiScale: 1,

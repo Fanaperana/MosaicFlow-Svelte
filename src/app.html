@@ -8,7 +8,9 @@
     <script>
       // The settings store keeps this in step; read it here so the first paint has the right theme.
       try {
-        if (localStorage.getItem('mf-color-mode') === 'light') document.documentElement.classList.remove('dark');
+        // No stored mode on the first run: the default mode is 'system', so follow the OS.
+        const mode = localStorage.getItem('mf-color-mode') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        if (mode === 'light') document.documentElement.classList.remove('dark');
       } catch {}
     </script>
 
