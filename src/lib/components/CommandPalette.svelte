@@ -58,13 +58,22 @@
     return out;
   });
 
-  // Every word must appear in the label or category; label matches rank first.
+  // Every word must appear in the label or category. Ranking: a label that starts with the first
+  // word, then the count of words that start a word of the label ("it" ranks "IT map" above
+  // "Executive map", where it is only inside a word). Ties keep their order.
   let results = $derived.by(() => {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
     if (!words.length) return items;
+    const rank = (label: string) => {
+      const lower = label.toLowerCase();
+      const starts = lower.split(/[^a-z0-9]+/).filter(Boolean);
+      return (lower.startsWith(words[0]) ? words.length + 1 : 0) + words.filter((w) => starts.some((s) => s.startsWith(w))).length;
+    };
     return items
       .filter((i) => words.every((w) => `${i.label} ${i.detail}`.toLowerCase().includes(w)))
-      .sort((a, b) => Number(!a.label.toLowerCase().startsWith(words[0])) - Number(!b.label.toLowerCase().startsWith(words[0])));
+      .map((item) => ({ item, score: rank(item.label) }))
+      .sort((a, b) => b.score - a.score)
+      .map(({ item }) => item);
   });
 
   $effect(() => {
