@@ -63,3 +63,17 @@ describe.each(OPS_MAPS.map((m) => [m.name, m] as const))('%s', (_name, map) => {
     }
   });
 });
+
+describe('the set of maps', () => {
+  it('has unique ids and names', () => {
+    expect(new Set(OPS_MAPS.map((m) => m.id)).size).toBe(OPS_MAPS.length);
+    expect(new Set(OPS_MAPS.map((m) => m.name)).size).toBe(OPS_MAPS.length);
+  });
+
+  it('links each Area page to the name of another map', () => {
+    const names = new Set(OPS_MAPS.map((m) => m.name));
+    const pages = OPS_MAPS.flatMap((m) => m.areas.flatMap((a) => (a.page ? [a.page] : [])));
+    expect(pages.length).toBeGreaterThanOrEqual(6);
+    for (const page of pages) expect(names, page).toContain(page);
+  });
+});

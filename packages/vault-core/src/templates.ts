@@ -2,7 +2,13 @@
 
 import type { Side } from './builders';
 import type { OpsColumn, OpsHue } from './ops';
+import { EXECUTIVE_MAP } from './maps/executive';
 import { FINANCE_MAP } from './maps/finance';
+import { HR_MAP } from './maps/hr';
+import { IT_MAP } from './maps/it';
+import { MARKETING_MAP } from './maps/marketing';
+import { OPERATIONS_MAP } from './maps/operations';
+import { SALES_MAP } from './maps/sales';
 
 /** A node of a template; positions are relative to the template's top-left, or to `parent`. */
 export interface TemplateNodeSpec {
@@ -111,4 +117,5 @@ export function opsMapTemplate(map: OpsMapSpec): TemplateSpec {
   return { nodes, edges };
 }
 
-export const OPS_MAPS: OpsMapSpec[] = [FINANCE_MAP];
+/** The executive map first: it is the entry point and links to the others. */
+export const OPS_MAPS: OpsMapSpec[] = [EXECUTIVE_MAP, MARKETING_MAP, SALES_MAP, OPERATIONS_MAP, FINANCE_MAP, HR_MAP, IT_MAP];
